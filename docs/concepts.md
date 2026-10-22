@@ -13,6 +13,9 @@
 - **Verification:** Evidence that an outcome or invariant was checked.
 - **Artifact:** A durable output such as a document, script, report, or test.
 - **Module:** A domain-specific overlay added to the universal core.
+- **Security consideration:** A module-specific risk and guardrail recorded in
+  the required manifest `security_considerations` array and assessed during
+  readiness.
 - **Harness:** The governance artifacts and tooling that guide AI-assisted
   work in a target project.
 - **Prime rule:** Forsetum provides a framework for decisions; human intent

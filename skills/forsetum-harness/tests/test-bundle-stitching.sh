@@ -19,7 +19,7 @@ done
 exec "$REAL_AWK" "$@"
 AWK
 chmod +x "$WORK/bin/awk"
-for marker in MODULE_DOCS_START MODULE_VARS_START MODULE_READINESS_START; do
+for marker in MODULE_DOCS_START MODULE_VARS_START MODULE_READINESS_START MODULE_SECURITY_START; do
   set +e
   STITCH_MARKER="$marker" PATH="$WORK/bin:$PATH" bash "$ROOT/scripts/bundle.sh" --lang en --module web-starter --dir "$WORK/$marker" >"$WORK/$marker.log" 2>&1
   status=$?
@@ -41,10 +41,11 @@ done
 exec "$REAL_AWK" "$@"
 AWK
 PATH="$WORK/bin:$PATH" bash "$ROOT/scripts/bundle.sh" --lang en --module web-starter --dir "$WORK/portable" >"$WORK/portable.log" 2>&1
-for text in '00-overview/architecture.md' '### Module Persona' '### Domain Guardrails'; do
+for text in '00-overview/architecture.md' '### Module Persona' '### Domain Guardrails' 'Security Baseline'; do
   case "$text" in
     '00-overview/architecture.md') file=docs/INDEX.md ;;
     '### Module Persona') file=docs/08-reference/template-variables.md ;;
+    'Security Baseline') file=docs/09-governance/security-governance.md ;;
     *) file=docs/09-governance/implementation-readiness.md ;;
   esac
   grep -Fq "$text" "$WORK/portable/$file" || fail "portable awk output omitted $text"

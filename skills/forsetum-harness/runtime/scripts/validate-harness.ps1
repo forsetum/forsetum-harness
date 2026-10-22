@@ -89,6 +89,7 @@ $CoreProjectFiles = @(
     "docs/INDEX.md",
     "docs/08-reference/decision-register.md",
     "docs/08-reference/template-variables.md",
+    "docs/09-governance/security-governance.md",
     "docs/09-governance/implementation-readiness.md"
 )
 
@@ -242,7 +243,7 @@ function Test-ManifestModule {
     }
 
     $entry = $entryProperty.Value
-    $required = @('category', 'variables', 'persona', 'interview_phases', 'domain_guardrails', 'readiness_checks', 'directory')
+    $required = @('category', 'variables', 'persona', 'interview_phases', 'domain_guardrails', 'readiness_checks', 'security_considerations', 'directory')
     $ok = $true
     foreach ($field in $required) {
         if ($null -eq $entry.PSObject.Properties[$field]) {
@@ -256,12 +257,18 @@ function Test-ManifestModule {
         $ok = $false
     }
 
-    foreach ($field in @('variables', 'interview_phases', 'domain_guardrails', 'readiness_checks')) {
+    foreach ($field in @('variables', 'interview_phases', 'domain_guardrails', 'readiness_checks', 'security_considerations')) {
         $property = $entry.PSObject.Properties[$field]
         if ($null -ne $property -and $property.Value -isnot [System.Array]) {
             Write-Host "  [FAIL] Module $ModuleId field is not an array: $field" -ForegroundColor Red
             $ok = $false
         }
+    }
+
+    $securityConsiderations = $entry.PSObject.Properties['security_considerations']
+    if ($null -ne $securityConsiderations -and $securityConsiderations.Value -is [System.Array] -and $securityConsiderations.Value.Count -eq 0) {
+        Write-Host "  [FAIL] Module $ModuleId security_considerations must contain at least one item" -ForegroundColor Red
+        $ok = $false
     }
 
     $persona = $entry.PSObject.Properties['persona']

@@ -25,6 +25,9 @@
       "name": "Fullstack Web Application",
       "category": "tech",
       "description": "Production-grade harness for database-driven web applications, microservices, and APIs.",
+      "security_considerations": [
+        "Risk: unauthorized access, injection, exposed secrets, personal-data leaks, and compromised dependencies; guardrail: define trust boundaries, access checks, secret handling, privacy controls, dependency review, and security verification."
+      ],
       "directory": "modules/web-fullstack",
       "variables": [
         {
@@ -142,6 +145,9 @@
       "name": "Landing Page / Static Web",
       "category": "tech",
       "description": "Lean harness for high-converting marketing landing pages and responsive static sites.",
+      "security_considerations": [
+        "Risk: visitor data, tracking, third-party scripts, and public links may expose private information; guardrail: minimize collection, document consent and retention, review embeds, and verify destinations."
+      ],
       "directory": "modules/landing-page",
       "variables": [
         {
@@ -224,6 +230,9 @@
       "name": "Sales & B2B Outreach",
       "category": "growth",
       "description": "Operational harness for targeted sales outreach campaigns, lead pipelines, and deal closing.",
+      "security_considerations": [
+        "Risk: contact data may violate privacy, consent, or opt-out choices; guardrail: limit CRM access, record lawful sources, honor opt-outs, and minimize exports."
+      ],
       "directory": "modules/sales-outreach",
       "variables": [
         {
@@ -306,6 +315,9 @@
       "name": "General Operations & Office Workflow",
       "category": "operations",
       "description": "Structured harness for corporate operations, recurring reporting, research, and procedural tasks.",
+      "security_considerations": [
+        "Risk: shared procedures and records may expose confidential business or personal information; guardrail: classify records, restrict sharing by role, and define retention and secure disposal."
+      ],
       "directory": "modules/general-office",
       "variables": [
         {
@@ -392,6 +404,9 @@
       "name": "Mobile Application",
       "category": "tech",
       "description": "Production harness for native and cross-platform mobile apps, store compliance, permissions, and build signing.",
+      "security_considerations": [
+        "Risk: excessive permissions, insecure local storage, exposed tokens, and deep-link abuse; guardrail: use least privilege, platform secret storage, link validation, and reviewed backup/logout behavior."
+      ],
       "directory": "modules/mobile-app",
       "variables": [
         {
@@ -484,6 +499,9 @@
       "name": "CLI Tool & Automation Script",
       "category": "tech",
       "description": "Lightweight harness for command-line tools, background daemons, cron batch jobs, and data automation scripts.",
+      "security_considerations": [
+        "Risk: untrusted files or arguments may cause command injection, path traversal, destructive actions, or secret leakage; guardrail: validate inputs, pass arguments safely, constrain paths and permissions, and redact output."
+      ],
       "directory": "modules/cli-automation",
       "variables": [
         {
@@ -571,6 +589,9 @@
       "name": "Content Marketing & Social Media",
       "category": "growth",
       "description": "Operational harness for editorial content planning, SEO keyword clusters, brand copywriting, and multi-channel publishing.",
+      "security_considerations": [
+        "Risk: campaign assets may expose customer data, unlicensed material, or account credentials; guardrail: verify publication rights, remove private data, restrict channel access, and review tracking consent."
+      ],
       "directory": "modules/content-marketing",
       "variables": [
         {
@@ -658,6 +679,9 @@
       "name": "Research & Market Analysis",
       "category": "operations",
       "description": "Analytical harness for industry research, competitor benchmarking, feasibility studies, and executive decision memos.",
+      "security_considerations": [
+        "Risk: participant identities, sensitive responses, or unverified sources may be exposed or misrepresented; guardrail: obtain consent, minimize and de-identify data, restrict raw-data access, and preserve provenance."
+      ],
       "directory": "modules/research-analysis",
       "variables": [
         {
@@ -737,6 +761,9 @@
       "name": "Web Application Starter",
       "category": "tech",
       "description": "Lightweight, beginner-friendly starter harness for MVP web applications, quick prototypes, and static previews.",
+      "security_considerations": [
+        "Risk: starter defaults, forms, endpoints, or client configuration may ship unsafe or expose data; guardrail: document secure defaults, remove sample secrets, validate inputs, and verify deployment settings."
+      ],
       "directory": "modules/web-starter",
       "variables": [
         {
@@ -819,6 +846,9 @@
       "name": "IT Infrastructure Operations & Maintenance",
       "category": "operations",
       "description": "SOP-driven harness for on-premises server maintenance, node inventory, incident runbooks, backup/restore drills, and downtime mitigation.",
+      "security_considerations": [
+        "Risk: privileged credentials, network details, and production procedures may enable unauthorized access; guardrail: restrict access, use approved secret stores, redact logs, and review changes."
+      ],
       "directory": "modules/it-infra-ops",
       "variables": [
         {
@@ -906,6 +936,9 @@
       "name": "Application Maintenance & Brownfield Engineering",
       "category": "tech",
       "description": "Existing-system engineering harness for surgical bug patching, isolated custom module extensions, anti-regression, and upstream compatibility.",
+      "security_considerations": [
+        "Risk: patches may weaken upstream controls, add vulnerable dependencies, or bypass authorization; guardrail: preserve trust boundaries, review dependency and permission changes, and verify security regressions."
+      ],
       "directory": "modules/app-maintenance",
       "variables": [
         {
@@ -983,6 +1016,9 @@
       "name": "Procurement & Tender Management",
       "category": "governance",
       "description": "Structured harness for tender governance, technical specifications, bid proposals & BOQ, vendor evaluation, contracts, and handover certificates.",
+      "security_considerations": [
+        "Risk: bids, pricing, vendor records, and evaluations may be confidential or create conflicts; guardrail: separate access by role, protect submissions, and document fair handling and retention."
+      ],
       "directory": "modules/procurement-tender",
       "variables": [
         {
@@ -1075,6 +1111,9 @@
       "name": "HR & People Operations",
       "category": "operations",
       "description": "Structured harness for end-to-end employee lifecycle management spanning recruitment, onboarding, performance reviews, and offboarding.",
+      "security_considerations": [
+        "Risk: candidate and employee records contain sensitive personal data; guardrail: minimize collection, restrict access, document retention/deletion, and keep consequential decisions human-reviewable."
+      ],
       "directory": "modules/hr-people-ops",
       "variables": [
         {
@@ -1162,6 +1201,9 @@
       "name": "Education & Training",
       "category": "operations",
       "description": "Structured harness for curriculum design, modular syllabus authoring, training session delivery, and participant learning assessment.",
+      "security_considerations": [
+        "Risk: learner identities, assessments, or minors’ information may be disclosed or reused; guardrail: collect only necessary data, limit instructor access, obtain required consent, and define retention."
+      ],
       "directory": "modules/education-training",
       "variables": [
         {
@@ -1249,6 +1291,9 @@
       "name": "Supply Chain & Logistics",
       "category": "operations",
       "description": "Operational harness for supply chain workflows, warehouse inventory control, freight dispatch, and return merchandise handling.",
+      "security_considerations": [
+        "Risk: supplier terms, inventory, facility locations, shipments, or customer addresses may be misused; guardrail: restrict operational data, verify counterparties, protect shipment records, and define escalation."
+      ],
       "directory": "modules/supply-chain-logistics",
       "variables": [
         {
@@ -1336,6 +1381,9 @@
       "name": "Event & Non-Technical Project Management",
       "category": "operations",
       "description": "Structured harness for planning and executing non-technical corporate projects or events with stakeholder mapping, timelines, budgets, and risk mitigation.",
+      "security_considerations": [
+        "Risk: attendee, payment, access-list, safety, or medical information may be exposed; guardrail: collect minimally, restrict vendor/staff access, protect emergency details, and define deletion."
+      ],
       "directory": "modules/event-project-mgmt",
       "variables": [
         {
@@ -1423,6 +1471,9 @@
       "name": "UI/UX Design & Design Systems",
       "category": "tech",
       "description": "Transform concept briefs into standard design tokens, responsive wireframe hierarchies, user research protocols, and seamless developer handoff specs.",
+      "security_considerations": [
+        "Risk: user research, recordings, prototypes, and design plugins may expose personal or unreleased product data; guardrail: obtain consent, anonymize artifacts, restrict sharing, and review plugin permissions."
+      ],
       "directory": "modules/ui-ux-design",
       "variables": [
         {
@@ -1510,6 +1561,9 @@
       "name": "Content Creator & Digital Media",
       "category": "growth",
       "description": "Viral content engine: structured video scriptwriting, 3-second hook formulas, scene storyboards, multi-channel editorial calendars, and audience retention playbooks.",
+      "security_considerations": [
+        "Risk: unpublished work, likenesses, private source material, or credentials may be disclosed or used without rights; guardrail: verify consent/licenses, separate drafts from publication, and restrict account access."
+      ],
       "directory": "modules/content-creator",
       "variables": [
         {
@@ -1597,6 +1651,9 @@
       "name": "Digital Advertising & Paid Traffic",
       "category": "growth",
       "description": "High-conversion advertising architecture: compelling ad copy formulas, competitor angle research, Meta/Google ad set structuring, and target ROAS modeling.",
+      "security_considerations": [
+        "Risk: audience identifiers, tracking data, ad-account permissions, and campaign claims may be abused; guardrail: review consent and targeting, limit roles, verify claims, and protect data exports."
+      ],
       "directory": "modules/digital-advertising",
       "variables": [
         {
@@ -1684,6 +1741,9 @@
       "name": "Academic Research & Higher Ed",
       "category": "operations",
       "description": "Scholarly research and teaching framework: course syllabus (RPS) drafting, structured literature reviews, academic rubrics, and research ethics protocols.",
+      "security_considerations": [
+        "Risk: learner records, research data, assessments, and copyrighted content may be exposed or misused; guardrail: classify records, restrict access, respect consent/licenses, and retain only what is required."
+      ],
       "directory": "modules/academic-education",
       "variables": [
         {
@@ -1771,6 +1831,9 @@
       "name": "Healthcare Operations & Medical Records",
       "category": "governance",
       "description": "Healthcare compliance & clinical operations: Electronic Medical Records (EMR) documentation standards, patient education sheets, clinic QA, and health data privacy safeguards.",
+      "security_considerations": [
+        "Risk: patient health information and clinical workflows are highly sensitive and safety-critical; guardrail: enforce least-privilege access, protect stored/transmitted data, audit access, and escalate incidents."
+      ],
       "directory": "modules/health-medical",
       "variables": [
         {
@@ -1858,6 +1921,9 @@
       "name": "Construction & Civil Engineering",
       "category": "operations",
       "description": "Civil project execution control: technical specifications (RKS), Bill of Quantities (BoQ), subcontractor management, S-Curve scheduling, and construction HSE inspections.",
+      "security_considerations": [
+        "Risk: site plans, access details, worker records, and safety findings may cause physical, privacy, or commercial harm; guardrail: classify plans/reports, restrict site data, and escalate safety-critical exposure."
+      ],
       "directory": "modules/construction-civil",
       "variables": [
         {
@@ -1945,6 +2011,9 @@
       "name": "Manufacturing, HSE & Plant Ops",
       "category": "governance",
       "description": "Zero accident & plant efficiency harness: Job Safety Analysis (JSA), HSE hazard mitigation, 5S audit checklists, OEE tracking, and preventive maintenance routines.",
+      "security_considerations": [
+        "Risk: hazard, incident, worker-health, and facility-security records may expose people or enable unsafe operations; guardrail: restrict reports, preserve evidence integrity, and escalate immediate threats."
+      ],
       "directory": "modules/manufacturing-hse",
       "variables": [
         {
@@ -2032,6 +2101,9 @@
       "name": "Culinary, Restaurant & F&B Management",
       "category": "operations",
       "description": "Kitchen profitability & taste consistency: Food Cost and COGS calculation, standardized batch recipe sheets, HACCP kitchen hygiene SOPs, and daily waste control.",
+      "security_considerations": [
+        "Risk: allergen, food-safety, supplier, and kitchen-access information can cause consumer or operational harm; guardrail: protect traceability, limit operational access, and escalate safety incidents promptly."
+      ],
       "directory": "modules/culinary-fnb",
       "variables": [
         {
@@ -2119,6 +2191,9 @@
       "name": "Agribusiness, Crop & Livestock Farming",
       "category": "operations",
       "description": "Precision crop and harvest management: irrigation & fertilizer schedules, feed formulation for livestock, unit crop cost accounting, and cold-chain post-harvest storage.",
+      "security_considerations": [
+        "Risk: farm locations, worker data, crop records, and chemical-use details may expose people, assets, or food safety; guardrail: restrict location/personal data, protect handling records, and define escalation."
+      ],
       "directory": "modules/agribusiness-farming",
       "variables": [
         {
@@ -2206,6 +2281,9 @@
       "name": "SME Operations & Retail Management",
       "category": "growth",
       "description": "Small business & retail accelerator: customer fast-reply chat playbooks, COGS margin pricing calculators, daily cash register logs, and recurring promo broadcast campaigns.",
+      "security_considerations": [
+        "Risk: cashflow, customer, payment, and supplier records may expose financial or personal information; guardrail: restrict roles, avoid storing payment secrets, reconcile changes, and define secure retention."
+      ],
       "directory": "modules/sme-business",
       "variables": [
         {
@@ -2293,16 +2371,43 @@
       "name": "Business Growth & Productized Services",
       "category": "growth",
       "description": "Founder-level management harness for positioning, productized services, repeatable acquisition, recurring value, retention, capacity, and growth measurement.",
+      "security_considerations": [
+        "Risk: strategy, customer insights, pricing, and outreach data may expose confidential plans or personal information; guardrail: limit access, minimize customer data, honor consent/opt-outs, and review disclosures."
+      ],
       "directory": "modules/business-growth",
       "variables": [
-        { "key": "TARGET_CUSTOMER", "description": "Priority customer segment and buying context" },
-        { "key": "CORE_PROBLEM", "description": "Observable customer problem and its current cost" },
-        { "key": "OFFER_MODEL", "description": "Defined productized service or offer structure" },
-        { "key": "ACQUISITION_CHANNELS", "description": "Selected acquisition channels and their owners" },
-        { "key": "REVENUE_MODEL", "description": "Commercial and recurring revenue model" },
-        { "key": "DELIVERY_CAPACITY", "description": "Delivery capacity, response expectations, and constraints" },
-        { "key": "RETENTION_SIGNAL", "description": "Observable signal of recurring customer value and renewal health" },
-        { "key": "DECISION_OWNER", "description": "Founder, CEO, or business owner authorized to confirm decisions" }
+        {
+          "key": "TARGET_CUSTOMER",
+          "description": "Priority customer segment and buying context"
+        },
+        {
+          "key": "CORE_PROBLEM",
+          "description": "Observable customer problem and its current cost"
+        },
+        {
+          "key": "OFFER_MODEL",
+          "description": "Defined productized service or offer structure"
+        },
+        {
+          "key": "ACQUISITION_CHANNELS",
+          "description": "Selected acquisition channels and their owners"
+        },
+        {
+          "key": "REVENUE_MODEL",
+          "description": "Commercial and recurring revenue model"
+        },
+        {
+          "key": "DELIVERY_CAPACITY",
+          "description": "Delivery capacity, response expectations, and constraints"
+        },
+        {
+          "key": "RETENTION_SIGNAL",
+          "description": "Observable signal of recurring customer value and renewal health"
+        },
+        {
+          "key": "DECISION_OWNER",
+          "description": "Founder, CEO, or business owner authorized to confirm decisions"
+        }
       ],
       "readiness_checks": [
         "Positioning and priority customer problem are explicitly defined",
@@ -2328,28 +2433,40 @@
           "name": "Positioning and Customer Focus",
           "objective": "Choose the priority customer, observable problem, and focused market position.",
           "probing_guide": "Separate evidence from assumptions and identify the cost of the current customer workaround.",
-          "variables": ["TARGET_CUSTOMER", "CORE_PROBLEM"]
+          "variables": [
+            "TARGET_CUSTOMER",
+            "CORE_PROBLEM"
+          ]
         },
         {
           "phase": 2,
           "name": "Offer and Delivery Model",
           "objective": "Define a repeatable offer with explicit scope, delivery quality, capacity, and margin assumptions.",
           "probing_guide": "Clarify what is included, excluded, delegated, measured, and charged separately.",
-          "variables": ["OFFER_MODEL", "DELIVERY_CAPACITY"]
+          "variables": [
+            "OFFER_MODEL",
+            "DELIVERY_CAPACITY"
+          ]
         },
         {
           "phase": 3,
           "name": "Acquisition and Conversion Engine",
           "objective": "Select acquisition channels and define qualification and conversion stages.",
           "probing_guide": "Choose channels that match buying behavior and distinguish activity from validated traction.",
-          "variables": ["ACQUISITION_CHANNELS", "REVENUE_MODEL"]
+          "variables": [
+            "ACQUISITION_CHANNELS",
+            "REVENUE_MODEL"
+          ]
         },
         {
           "phase": 4,
           "name": "Sustainability and Executive Sign-off",
           "objective": "Define recurring value, retention signals, sustainability KPIs, and decision authority.",
           "probing_guide": "Set review cadence and identify founder dependencies before declaring the operating model healthy.",
-          "variables": ["RETENTION_SIGNAL", "DECISION_OWNER"]
+          "variables": [
+            "RETENTION_SIGNAL",
+            "DECISION_OWNER"
+          ]
         }
       ],
       "domain_guardrails": [
@@ -2359,7 +2476,6 @@
         "MANDATORY: Separate founder dependency, recurring value, retention, capacity, and margin signals in the review record"
       ]
     }
-
   },
   "interview_contract": {
     "question_budget": "3-7 targeted consultation phases (proportionate per module, with early finalization option)",

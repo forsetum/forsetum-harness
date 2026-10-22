@@ -18,6 +18,8 @@
 | Variabel Inti Terisi | Variabel wajib di `template-variables.md` telah diisi | [ ] | Diperiksa di template-variables.md |
 | Protokol Dipahami | Alur kerja agen pada `AGENTS.md` dipatuhi | [ ] | Terverifikasi di AGENTS.md |
 | Verifikasi Awal Bersih | Eksekusi skrip baseline lolos tanpa error | [ ] | Output terminal tercatat |
+| Penilaian keamanan selesai sebelum perencanaan | Baseline keamanan dan setiap concern modul aktif telah dinilai; ketidakberlakuan disertai alasan | [ ] | Bukti dan risiko dicatat di security-governance.md |
+| Kontrol dan verifikasi ditetapkan sebelum implementasi | Risiko yang berlaku dipetakan ke kontrol dan verifikasi; risiko residual material memiliki keputusan manusia tercatat | [ ] | Bukti di security-governance.md dan decision-register.md |
 
 ---
 

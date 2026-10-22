@@ -18,6 +18,8 @@
 | Core Variables Instantiated | Required core variables in `template-variables.md` filled | [ ] | Checked in template-variables.md |
 | Protocol Understood | Agent working mode in `AGENTS.md` acknowledged | [ ] | Verified in AGENTS.md |
 | Initial Verification Clean | Baseline script execution passes without error | [ ] | Terminal output logged |
+| Security assessment completed before planning | Security baseline and every active module concern assessed; non-applicability has a reason | [ ] | Evidence and risks recorded in `security-governance.md` |
+| Controls and verification defined before implementation | Applicable risks map to controls and verification; material residual risks have a recorded human decision | [ ] | Evidence in security-governance.md and decision-register.md |
 
 ---
 

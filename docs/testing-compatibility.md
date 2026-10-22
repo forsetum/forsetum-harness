@@ -13,9 +13,12 @@ On Windows PowerShell 5.1 or PowerShell 7:
 & C:\path\to\forsetum-harness\scripts\test-product.ps1
 ```
 
-The gate checks exact module inventory, complete metadata fields, byte parity
+The gate checks exact module inventory, complete metadata fields (including
+non-empty module security concerns), byte parity
 between templates/scripts and bundled runtime, and all 54 language/module
-combinations with actual initializer and directory bundler executions. It also
+combinations with actual initializer and directory bundler executions. Every
+output must contain the universal security baseline, selected-module concerns,
+and both security readiness gates. It also
 checks installed handoff cancellation and rejection of incomplete conflict
 approval without changing the target. All targets are isolated temporary
 fixtures, including paths with spaces.

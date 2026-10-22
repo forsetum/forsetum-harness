@@ -12,6 +12,7 @@ Every task deliverable in `{{PROJECT_NAME}}` must satisfy:
 2. **Verification Evidence:** The agent must run verification commands or provide explicit proof before marking a task complete.
 3. **Link Integrity:** All internal markdown links must resolve without broken paths.
 4. **Clean Git State:** Work must be organized in focused, logical commits without unintended temporary files.
+5. **Security Review:** The universal baseline and every active module concern are assessed; applicable risks have controls and verification evidence, while non-applicability and accepted residual risks are recorded.
 
 ---
 

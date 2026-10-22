@@ -34,6 +34,13 @@ Ikuti siklus bertahap yang ketat ini:
 4. **Implement & Verify (Eksekusi & Verifikasi)**: Kerjakan secara inkremental dalam tugas-tugas kecil. Uji setelah setiap langkah. Tunjukkan bukti eksekusi sebelum mengklaim selesai.
 5. **Document (Dokumentasikan)**: Perbarui `backlog.md`, catatan keputusan, dan dokumen modul terkait.
 
+### Keamanan sebagai Persyaratan Lintas Proyek
+
+- Bawa pertimbangan keamanan ke tahap penemuan, analisis, perencanaan, implementasi, verifikasi, operasi, dan tinjauan perubahan pada setiap proyek dan modul aktif.
+- Baca `docs/09-governance/security-governance.md`; nilai baseline universal dan setiap `security_considerations` modul aktif sebelum mencapai `READY_FOR_PLAN`.
+- Sebelum `READY_FOR_IMPLEMENTATION`, petakan setiap risiko yang berlaku ke kontrol dan metode verifikasi. Catat alasan ketidakberlakuan serta risiko residual yang disetujui manusia pada decision register. Risiko material yang belum dinilai atau belum ditangani membuat scope tetap `NOT_READY`.
+- Jangan mengklaim bahwa governance hasil generate menjamin sistem aman. Verifikasi kontrol terhadap perilaku aktual dan scope yang disetujui pada proyek target.
+
 ## 3. Batas Wewenang & Eskalasi ke Manusia
 
 ### Prime Rule: Otoritas Manusia dan Baseline Brownfield

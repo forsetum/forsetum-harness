@@ -89,6 +89,32 @@ param(
             Assert ($a -eq $b) "runtime script drift: $name.$extension"
         }
     }
+    $validationFixture = Join-Path $work 'manifest validation fixture'
+    New-Item -ItemType Directory -Path $validationFixture -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $Root 'template') -Destination (Join-Path $validationFixture 'template') -Recurse
+    New-Item -ItemType Directory -Path (Join-Path $validationFixture 'scripts') -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $Root 'scripts/validate-harness.ps1') -Destination (Join-Path $validationFixture 'scripts/validate-harness.ps1')
+    foreach ($mutation in @('missing','empty','wrong-type')) {
+        foreach ($language in @('en','id')) {
+            $manifestPath = Join-Path $validationFixture "template/$language/manifest.json"
+            $manifest = Get-Content -LiteralPath (Join-Path $Root "template/$language/manifest.json") -Raw | ConvertFrom-Json
+            switch ($mutation) {
+                'missing' { $manifest.modules.'web-fullstack'.PSObject.Properties.Remove('security_considerations') }
+                'empty' { $manifest.modules.'web-fullstack'.security_considerations = @() }
+                'wrong-type' { $manifest.modules.'web-fullstack'.security_considerations = 'not-an-array' }
+            }
+            $manifest | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+        }
+        $validator = Join-Path $validationFixture 'scripts/validate-harness.ps1'
+        $stdout = Join-Path $work "invalid-$mutation.out"
+        $stderr = Join-Path $work "invalid-$mutation.err"
+        $arguments = @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',('"' + $validator + '"'),'-Template','en')
+        $process = Start-Process -FilePath $interpreter -ArgumentList $arguments -Wait -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+        Assert ($process.ExitCode -ne 0) "PowerShell validator accepted $mutation security metadata"
+        $diagnostics = (Get-Content -LiteralPath $stdout -Raw) + (Get-Content -LiteralPath $stderr -Raw)
+        Assert ($diagnostics.Contains('security_considerations')) "PowerShell validator did not identify $mutation security metadata"
+    }
+    Write-Output 'PASS: validator rejects missing, empty, and non-array security metadata'
     $cases = 0
     foreach ($lang in @('en','id')) {
         foreach ($validatorName in @('validate-harness','validate-template')) {
@@ -105,9 +131,10 @@ param(
         Assert (($directories -join ',') -eq (($modules | Sort-Object) -join ',')) "$lang approved 27 module directory inventory"
         foreach ($module in $modules) {
             $metadata = $manifest.modules.$module
-            foreach ($field in @('name','category','description','directory','variables','readiness_checks','persona','interview_phases','domain_guardrails')) {
+            foreach ($field in @('name','category','description','directory','variables','readiness_checks','persona','interview_phases','domain_guardrails','security_considerations')) {
                 Assert ($metadata.PSObject.Properties.Name -contains $field) "$lang/$module missing metadata: $field"
             }
+            Assert ($metadata.security_considerations -is [System.Array] -and $metadata.security_considerations.Count -gt 0) "$lang/$module security_considerations must be a non-empty array"
             Assert ($metadata.PSObject.Properties.Name -notcontains 'tier') "$lang/$module contains commercial tier metadata"
             $initTarget = Join-Path $work "$lang/$module/init target"
             $bundleTarget = Join-Path $work "$lang/$module/bundle target"
@@ -120,6 +147,21 @@ param(
             foreach ($target in @($initTarget,$bundleTarget)) {
                 Assert (Test-Path -LiteralPath (Join-Path $target 'AGENTS.md')) "$lang/$module AGENTS missing"
                 Assert (Test-Path -LiteralPath (Join-Path $target 'docs/INDEX.md')) "$lang/$module index missing"
+                $securityDoc = Join-Path $target 'docs/09-governance/security-governance.md'
+                Assert (Test-Path -LiteralPath $securityDoc) "$lang/$module output missing universal security governance"
+                $securityContent = Get-Content -LiteralPath $securityDoc -Raw
+                $readinessPath = Join-Path $target 'docs/09-governance/implementation-readiness.md'
+                $readinessContent = Get-Content -LiteralPath $readinessPath -Raw
+                $baselineHeading = if ($lang -eq 'en') { 'Security Baseline' } else { 'Baseline Keamanan' }
+                $planningGate = if ($lang -eq 'en') { 'Security assessment completed before planning' } else { 'Penilaian keamanan selesai sebelum perencanaan' }
+                $implementationGate = if ($lang -eq 'en') { 'Controls and verification defined before implementation' } else { 'Kontrol dan verifikasi ditetapkan sebelum implementasi' }
+                Assert ($securityContent.Contains($baselineHeading)) "$lang/$module security baseline missing"
+                Assert ($readinessContent.Contains($planningGate)) "$lang/$module planning security gate missing"
+                Assert ($readinessContent.Contains($implementationGate)) "$lang/$module implementation security gate missing"
+                foreach ($concern in $metadata.security_considerations) {
+                    Assert ($securityContent.Contains([string]$concern)) "$lang/$module security document omitted selected module concern"
+                    Assert ($readinessContent.Contains([string]$concern)) "$lang/$module readiness omitted selected module concern"
+                }
                 Assert (-not ((Get-Content -LiteralPath (Join-Path $target 'AGENTS.md') -Raw).Contains('{{PROJECT_NAME}}'))) "$lang/$module name not interpolated"
                 foreach ($item in Get-ChildItem -LiteralPath (Join-Path $source "modules/$module") -Force -Recurse -File) {
                     $relative = $item.FullName.Substring((Join-Path $source "modules/$module").Length).TrimStart("\","/")
@@ -128,7 +170,7 @@ param(
                     if ($relativeDoc.StartsWith('docs/') -and $relativeDoc.EndsWith('.md')) {
                         $doc = $relativeDoc.Substring(5)
                         $index = Get-Content -LiteralPath (Join-Path $target 'docs/INDEX.md') -Raw
-                        if ($doc -in @('INDEX.md','08-reference/template-variables.md','09-governance/implementation-readiness.md')) {
+                        if ($doc -in @('INDEX.md','08-reference/template-variables.md','09-governance/implementation-readiness.md','09-governance/security-governance.md')) {
                             Assert ($index.Contains($doc)) "$lang/$module core index omitted protected document: $doc"
                         } else {
                             $section = [regex]::Match($index, '(?s)<!-- MODULE_DOCS_START -->(.*?)<!-- MODULE_DOCS_END -->')

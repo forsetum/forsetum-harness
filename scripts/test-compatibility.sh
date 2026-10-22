@@ -45,6 +45,38 @@ for name in init bundle validate-harness validate-template; do
     cmp -s "$ROOT/scripts/$name.$extension" "$RUNTIME/scripts/$name.$extension" || fail "runtime script drift: $name.$extension"
   done
 done
+VALIDATION_FIXTURE="$WORK/manifest validation fixture"
+mkdir -p "$VALIDATION_FIXTURE/scripts"
+cp -R "$ROOT/template" "$VALIDATION_FIXTURE/template"
+cp "$ROOT/scripts/validate-harness.sh" "$VALIDATION_FIXTURE/scripts/validate-harness.sh"
+mutate_security_field() {
+  local manifest="$1" mutation="$2"
+  awk -v mutation="$mutation" '
+    /^    "web-fullstack": \{/ { target=1 }
+    target && /^      "security_considerations":[[:space:]]*\[/ {
+      if (mutation == "missing") { skip=1; next }
+      if (mutation == "empty") print "      \"security_considerations\": [],"
+      else print "      \"security_considerations\": \"not-an-array\","
+      skip=1; next
+    }
+    skip { if (/^      \]/) skip=0; next }
+    { print }
+    target && /^    \},?[[:space:]]*$/ { target=0 }
+  ' "$manifest" >"$manifest.tmp" && mv "$manifest.tmp" "$manifest"
+}
+for mutation in missing empty wrong-type; do
+  for lang in en id; do
+    manifest="$VALIDATION_FIXTURE/template/$lang/manifest.json"
+    cp "$ROOT/template/$lang/manifest.json" "$manifest"
+    mutate_security_field "$manifest" "$mutation"
+  done
+  set +e
+  diagnostic="$(bash "$VALIDATION_FIXTURE/scripts/validate-harness.sh" --template en 2>&1)"
+  validation_status=$?
+  set -e
+  [[ "$validation_status" != 0 && "$diagnostic" == *'security_considerations'* ]] || fail "validator accepted or did not identify $mutation security metadata"
+done
+printf 'PASS: validator rejects missing, empty, and non-array security metadata\n'
 cases=0
 for lang in en id; do
   bash "$RUNTIME/scripts/validate-harness.sh" --template "$lang"
@@ -56,9 +88,15 @@ for lang in en id; do
   diff -r "$ROOT/template/$lang" "$RUNTIME/template/$lang" >/dev/null || fail "$lang runtime template drift"
   for module in "${MODULES[@]}"; do
     metadata="$(block "$manifest" "$module")"
-    for field in name category description directory variables readiness_checks persona interview_phases domain_guardrails; do
+    for field in name category description directory variables readiness_checks persona interview_phases domain_guardrails security_considerations; do
       [[ "$metadata" == *"\"$field\":"* ]] || fail "$lang/$module missing metadata: $field"
     done
+    concerns="$(printf '%s\n' "$metadata" | awk '
+      /^      "security_considerations":[[:space:]]*\[/ { active=1; next }
+      active && /^      \]/ { exit }
+      active && /^[[:space:]]*"/ { value=$0; sub(/^[[:space:]]*"/, "", value); sub(/",?[[:space:]]*$/, "", value); print value }
+    ')"
+    [[ -n "$concerns" ]] || fail "$lang/$module security_considerations must be a non-empty array"
     ! block_has_top_level_tier <<<"$metadata" || fail "$lang/$module contains commercial tier metadata"
     init_target="$WORK/$lang/$module/init target"
     bundle_target="$WORK/$lang/$module/bundle target"
@@ -66,6 +104,21 @@ for lang in en id; do
     bash "$RUNTIME/scripts/bundle.sh" --lang "$lang" --module "$module" --name 'Compatibility Fixture' --dir "$bundle_target" >/dev/null
     for target in "$init_target" "$bundle_target"; do
       [[ -s "$target/AGENTS.md" && -s "$target/docs/INDEX.md" ]] || fail "$lang/$module output missing"
+      security_doc="$target/docs/09-governance/security-governance.md"
+      [[ -s "$security_doc" ]] || fail "$lang/$module output missing universal security governance"
+      if [[ "$lang" == en ]]; then
+        grep -Fq 'Security Baseline' "$security_doc" || fail "$lang/$module security baseline missing"
+        grep -Fq 'Security assessment completed before planning' "$target/docs/09-governance/implementation-readiness.md" || fail "$lang/$module planning security gate missing"
+        grep -Fq 'Controls and verification defined before implementation' "$target/docs/09-governance/implementation-readiness.md" || fail "$lang/$module implementation security gate missing"
+      else
+        grep -Fq 'Baseline Keamanan' "$security_doc" || fail "$lang/$module security baseline missing"
+        grep -Fq 'Penilaian keamanan selesai sebelum perencanaan' "$target/docs/09-governance/implementation-readiness.md" || fail "$lang/$module planning security gate missing"
+        grep -Fq 'Kontrol dan verifikasi ditetapkan sebelum implementasi' "$target/docs/09-governance/implementation-readiness.md" || fail "$lang/$module implementation security gate missing"
+      fi
+      while IFS= read -r concern; do
+        grep -Fq -- "$concern" "$security_doc" || fail "$lang/$module security document omitted selected module concern"
+        grep -Fq -- "$concern" "$target/docs/09-governance/implementation-readiness.md" || fail "$lang/$module readiness omitted selected module concern"
+      done <<<"$concerns"
       ! grep -Fq '{{PROJECT_NAME}}' "$target/AGENTS.md" || fail "$lang/$module name not interpolated"
       while IFS= read -r source; do
         relative="${source#"$ROOT/template/$lang/modules/$module/"}"
@@ -73,7 +126,7 @@ for lang in en id; do
         if [[ "$relative" == docs/*.md ]]; then
           doc="${relative#docs/}"
           case "$doc" in
-            INDEX.md|08-reference/template-variables.md|09-governance/implementation-readiness.md)
+            INDEX.md|08-reference/template-variables.md|09-governance/implementation-readiness.md|09-governance/security-governance.md)
               # Legacy module copies are intentionally replaced by core stitching targets.
               grep -Fq -- "$doc" "$target/docs/INDEX.md" || fail "$lang/$module core index omitted protected document: $doc"
               ;;

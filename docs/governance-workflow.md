@@ -24,6 +24,14 @@ requirements, or facts. Human decisions are authoritative. The Adaptive
 Readiness Gate selects relevant requirements by module and domain rather than
 forcing every project through unrelated checks.
 
+Security is a cross-cutting readiness requirement. During discovery, assess the
+universal security baseline and every selected module's `security_considerations`
+before `READY_FOR_PLAN`. Before `READY_FOR_IMPLEMENTATION`, map each applicable
+risk to an owner, control, and verification method. Record justified
+non-applicability and human decisions for accepted residual risks; keep the
+scope `NOT_READY` while material risks remain unassessed or unresolved. This
+governance supports review and does not guarantee that a target system is secure.
+
 Forsetum is a framework for thinking and working; it does not override human
 intent or approved scope. In a brownfield project, existing code,
 configuration, data, and documented existing behavior are the factual

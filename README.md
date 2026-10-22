@@ -77,7 +77,8 @@ agreements explicit and leaves the resulting artifacts in the project.
 The harness is a set of local Markdown governance artifacts and scripts. A
 universal governance core is combined with one domain module through a
 manifest-driven overlay. The initializer and bundler create a project-local
-harness; the validator checks structure, links, and registered placeholders.
+harness with universal security governance and selected-module security concerns;
+the validator checks structure, links, manifest metadata, and registered placeholders.
 
 ## Governance Workflow
 

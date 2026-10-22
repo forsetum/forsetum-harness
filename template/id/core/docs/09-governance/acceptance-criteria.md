@@ -12,6 +12,7 @@ Setiap deliverable tugas dalam `{{PROJECT_NAME}}` wajib memenuhi:
 2. **Bukti Verifikasi (Verification Evidence):** Agen AI wajib menjalankan perintah verifikasi atau menyertakan bukti konkret sebelum menandai tugas selesai.
 3. **Integritas Tautan (Link Integrity):** Seluruh tautan internal markdown wajib valid dan dapat dibuka tanpa broken link.
 4. **Kerapian Status Git:** Pekerjaan harus terorganisasi dalam komit yang fokus dan bersih tanpa menyisakan berkas sementara/scratch yang tidak diperlukan.
+5. **Tinjauan Keamanan:** Baseline universal dan seluruh concern modul aktif telah dinilai; risiko yang berlaku memiliki kontrol dan bukti verifikasi, sementara ketidakberlakuan dan risiko residual yang diterima telah dicatat.
 
 ---
 

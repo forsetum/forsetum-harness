@@ -30,6 +30,9 @@
       "name": "Aplikasi Web Fullstack",
       "category": "tech",
       "description": "Harness berstandar produksi untuk aplikasi web berbasis database, microservices, dan API backend.",
+      "security_considerations": [
+        "Risiko: akses tanpa izin, injeksi, rahasia terekspos, kebocoran data pribadi, dan kompromi dependensi; guardrail: tetapkan batas kepercayaan, pemeriksaan akses, pengelolaan rahasia, kontrol privasi, tinjauan dependensi, dan verifikasi keamanan."
+      ],
       "directory": "modules/web-fullstack",
       "variables": [
         {
@@ -147,6 +150,9 @@
       "name": "Landing Page / Situs Statis",
       "category": "tech",
       "description": "Harness ramping untuk halaman promosi berkonversi tinggi dan situs web statis responsif.",
+      "security_considerations": [
+        "Risiko: data pengunjung, pelacakan, skrip pihak ketiga, dan tautan publik dapat membocorkan informasi privat; guardrail: minimalkan pengumpulan, dokumentasikan persetujuan dan retensi, tinjau embed, dan verifikasi tujuan tautan."
+      ],
       "directory": "modules/landing-page",
       "variables": [
         {
@@ -229,6 +235,9 @@
       "name": "Penjualan & Kampanye B2B Outreach",
       "category": "growth",
       "description": "Harness operasional untuk kampanye penjualan prospek terarah, pipeline prospek, dan penutupan transaksi (closing).",
+      "security_considerations": [
+        "Risiko: data kontak dapat melanggar privasi, persetujuan, atau pilihan opt-out; guardrail: batasi akses CRM, catat sumber yang sah, hormati opt-out, dan minimalkan ekspor."
+      ],
       "directory": "modules/sales-outreach",
       "variables": [
         {
@@ -311,6 +320,9 @@
       "name": "Operasional Umum & Alur Kerja Kantor",
       "category": "operations",
       "description": "Harness terstruktur untuk operasional perusahaan, pelaporan berkala, riset, dan tugas prosedural administratif.",
+      "security_considerations": [
+        "Risiko: prosedur dan catatan bersama dapat membocorkan informasi bisnis atau pribadi yang rahasia; guardrail: klasifikasikan catatan, batasi berbagi berdasarkan peran, dan tetapkan retensi serta pemusnahan aman."
+      ],
       "directory": "modules/general-office",
       "variables": [
         {
@@ -397,6 +409,9 @@
       "name": "Aplikasi Seluler (Mobile App)",
       "category": "tech",
       "description": "Harness terstruktur untuk aplikasi seluler lintas platform atau native, kepatuhan toko aplikasi, izin perangkat, dan build signing.",
+      "security_considerations": [
+        "Risiko: izin berlebihan, penyimpanan lokal tidak aman, token terekspos, dan penyalahgunaan deep link; guardrail: gunakan hak minimum, penyimpanan rahasia platform, validasi tautan, serta tinjau backup/logout."
+      ],
       "directory": "modules/mobile-app",
       "variables": [
         {
@@ -489,6 +504,9 @@
       "name": "Perkakas CLI & Skrip Otomasi",
       "category": "tech",
       "description": "Harness ringkas untuk perkakas antarmuka baris perintah (CLI), daemon latar belakang, cron job berkala, dan skrip data.",
+      "security_considerations": [
+        "Risiko: berkas atau argumen tak tepercaya dapat memicu injeksi perintah, traversal path, aksi destruktif, atau kebocoran rahasia; guardrail: validasi input, teruskan argumen dengan aman, batasi path dan izin, serta samarkan output."
+      ],
       "directory": "modules/cli-automation",
       "variables": [
         {
@@ -576,6 +594,9 @@
       "name": "Pemasaran Konten & Media Sosial",
       "category": "growth",
       "description": "Harness operasional untuk perencanaan editorial konten, klaster kata kunci SEO, copywriting brand, dan publikasi multi-kanal.",
+      "security_considerations": [
+        "Risiko: aset kampanye dapat membocorkan data pelanggan, materi tanpa lisensi, atau kredensial akun; guardrail: verifikasi hak publikasi, hapus data privat, batasi akses kanal, dan tinjau persetujuan pelacakan."
+      ],
       "directory": "modules/content-marketing",
       "variables": [
         {
@@ -663,6 +684,9 @@
       "name": "Riset & Analisis Pasar",
       "category": "operations",
       "description": "Harness analitis untuk riset industri, pembandingan kompetitor, studi kelayakan, dan memo keputusan eksekutif.",
+      "security_considerations": [
+        "Risiko: identitas partisipan, jawaban sensitif, atau sumber belum terverifikasi dapat terekspos atau disalahartikan; guardrail: peroleh persetujuan, minimalkan dan samarkan data, batasi akses data mentah, serta jaga asal-usul sumber."
+      ],
       "directory": "modules/research-analysis",
       "variables": [
         {
@@ -742,6 +766,9 @@
       "name": "Aplikasi Web Starter",
       "category": "tech",
       "description": "Harness starter ringan dan ramah pemula untuk aplikasi web MVP, purwarupa cepat, dan preview statis.",
+      "security_considerations": [
+        "Risiko: default starter, formulir, endpoint, atau konfigurasi client dapat tidak aman atau membocorkan data; guardrail: dokumentasikan default aman, hapus rahasia contoh, validasi input, dan verifikasi setelan deployment."
+      ],
       "directory": "modules/web-starter",
       "variables": [
         {
@@ -824,6 +851,9 @@
       "name": "Operasional & Pemeliharaan Infrastruktur TI",
       "category": "operations",
       "description": "Harness berbasis SOP untuk pemeliharaan server on-premises, inventarisasi node, runbook insiden, backup/restore, dan mitigasi downtime.",
+      "security_considerations": [
+        "Risiko: kredensial istimewa, detail jaringan, dan prosedur produksi dapat memudahkan akses tanpa izin; guardrail: batasi akses, gunakan secret store yang disetujui, samarkan log, dan tinjau perubahan."
+      ],
       "directory": "modules/it-infra-ops",
       "variables": [
         {
@@ -911,6 +941,9 @@
       "name": "Perawatan & Modifikasi Aplikasi (Brownfield)",
       "category": "tech",
       "description": "Harness rekayasa sistem eksisting untuk penambalan bug terarah, pembuatan custom modul/ekstensi terisolasi, anti-regresi, dan kompatibilitas upstream.",
+      "security_considerations": [
+        "Risiko: patch dapat melemahkan kontrol upstream, menambah dependensi rentan, atau melewati otorisasi; guardrail: pertahankan batas kepercayaan, tinjau perubahan dependensi dan izin, serta verifikasi regresi keamanan."
+      ],
       "directory": "modules/app-maintenance",
       "variables": [
         {
@@ -988,6 +1021,9 @@
       "name": "Pengadaan Barang & Jasa (Tender & Vendor Management)",
       "category": "governance",
       "description": "Harness terstruktur untuk tata kelola tender, RKS/spesifikasi teknis, dokumen penawaran & RAB, evaluasi penawaran, serta kontrak kerja dan BAST.",
+      "security_considerations": [
+        "Risiko: penawaran, harga, catatan vendor, dan evaluasi dapat rahasia atau menimbulkan konflik; guardrail: pisahkan akses berdasarkan peran, lindungi dokumen penawaran, dan dokumentasikan penanganan adil serta retensi."
+      ],
       "directory": "modules/procurement-tender",
       "variables": [
         {
@@ -1080,6 +1116,9 @@
       "name": "HR & Operasional Kepegawaian",
       "category": "operations",
       "description": "Harness terstruktur untuk pengelolaan siklus hidup karyawan mulai dari rekrutmen, onboarding, evaluasi kinerja berkala, hingga offboarding.",
+      "security_considerations": [
+        "Risiko: catatan kandidat dan pegawai memuat data pribadi sensitif; guardrail: minimalkan pengumpulan, batasi akses, dokumentasikan retensi/penghapusan, dan pastikan keputusan berdampak ditinjau manusia."
+      ],
       "directory": "modules/hr-people-ops",
       "variables": [
         {
@@ -1167,6 +1206,9 @@
       "name": "Pendidikan & Pelatihan (Training & LMS)",
       "category": "operations",
       "description": "Harness terstruktur untuk perancangan kurikulum, penyusunan silabus modular, pengelolaan sesi pelatihan, dan evaluasi hasil belajar peserta.",
+      "security_considerations": [
+        "Risiko: identitas peserta, hasil penilaian, atau informasi anak dapat terbuka atau digunakan ulang; guardrail: kumpulkan data seperlunya, batasi akses pengajar, peroleh persetujuan yang diwajibkan, dan tetapkan retensi."
+      ],
       "directory": "modules/education-training",
       "variables": [
         {
@@ -1254,6 +1296,9 @@
       "name": "Rantai Pasok & Logistik (Supply Chain)",
       "category": "operations",
       "description": "Harness operasional untuk pengelolaan alur rantai pasok, pencatatan inventori gudang, koordinasi pengiriman, dan penanganan retur.",
+      "security_considerations": [
+        "Risiko: ketentuan pemasok, inventaris, lokasi fasilitas, pengiriman, atau alamat pelanggan dapat disalahgunakan; guardrail: batasi data operasional, verifikasi pihak terkait, lindungi catatan pengiriman, dan tetapkan eskalasi."
+      ],
       "directory": "modules/supply-chain-logistics",
       "variables": [
         {
@@ -1341,6 +1386,9 @@
       "name": "Manajemen Acara & Proyek Non-Teknis",
       "category": "operations",
       "description": "Harness perencanaan dan eksekusi proyek non-teknis atau acara korporat, dengan pemetaan pemangku kepentingan, timeline, anggaran, dan mitigasi risiko.",
+      "security_considerations": [
+        "Risiko: informasi peserta, pembayaran, daftar akses, keselamatan, atau medis dapat terekspos; guardrail: kumpulkan seperlunya, batasi akses vendor/panitia, lindungi detail darurat, dan tetapkan penghapusan."
+      ],
       "directory": "modules/event-project-mgmt",
       "variables": [
         {
@@ -1428,6 +1476,9 @@
       "name": "Desain UI/UX & Design System",
       "category": "tech",
       "description": "Transformasi brief visual menjadi token design system terstandar, hierarki wireframe responsif, user research protocol, dan panduan handoff developer bebas friksi visual.",
+      "security_considerations": [
+        "Risiko: riset pengguna, rekaman, prototipe, dan plugin desain dapat membocorkan data pribadi atau produk belum rilis; guardrail: peroleh persetujuan, samarkan artefak, batasi berbagi, dan tinjau izin plugin."
+      ],
       "directory": "modules/ui-ux-design",
       "variables": [
         {
@@ -1515,6 +1566,9 @@
       "name": "Kreator Konten & Media Digital",
       "category": "growth",
       "description": "Framework produksi konten viral: scriptwriting video terstruktur, formula hook 3 detik, storyboard adegan, kalender editorial multi-kanal, dan analisis retensi penonton.",
+      "security_considerations": [
+        "Risiko: karya belum terbit, identitas individu, materi sumber privat, atau kredensial dapat terekspos atau digunakan tanpa hak; guardrail: verifikasi persetujuan/lisensi, pisahkan draf dari publikasi, dan batasi akses akun."
+      ],
       "directory": "modules/content-creator",
       "variables": [
         {
@@ -1602,6 +1656,9 @@
       "name": "Iklan Digital & Paid Traffic",
       "category": "growth",
       "description": "Arsitektur campaign iklan berkonversi tinggi: formulasi copywriting ad copy persuasif, riset angle kompetitor, struktur ad set Meta/Google Ads, dan kalkulasi target ROAS optimal.",
+      "security_considerations": [
+        "Risiko: pengenal audiens, data pelacakan, izin akun iklan, dan klaim kampanye dapat disalahgunakan; guardrail: tinjau persetujuan dan targeting, batasi peran, verifikasi klaim, dan lindungi ekspor data."
+      ],
       "directory": "modules/digital-advertising",
       "variables": [
         {
@@ -1689,6 +1746,9 @@
       "name": "Riset Akademik & Pendidikan Tinggi",
       "category": "operations",
       "description": "Harness riset ilmiah dan pengajaran tinggi: penyusunan Rencana Pembelajaran Semester (RPS), literatur review terstruktur, rubrik penilaian mahasiswa, dan kepatuhan etika riset.",
+      "security_considerations": [
+        "Risiko: catatan peserta, data riset, penilaian, dan konten berhak cipta dapat terekspos atau disalahgunakan; guardrail: klasifikasikan catatan, batasi akses, hormati persetujuan/lisensi, dan simpan hanya yang diperlukan."
+      ],
       "directory": "modules/academic-education",
       "variables": [
         {
@@ -1776,6 +1836,9 @@
       "name": "Dokumentasi Medis & Administrasi Faskes",
       "category": "governance",
       "description": "Tata kelola operasional fasilitas kesehatan: standardisasi dokumentasi Rekam Medis Elektronik (RME), materi edukasi preventif pasien, audit mutu faskes, dan mitigasi privasi medis.",
+      "security_considerations": [
+        "Risiko: informasi kesehatan pasien dan alur klinis sangat sensitif serta kritis bagi keselamatan; guardrail: terapkan akses hak minimum, lindungi data tersimpan/terkirim, audit akses, dan eskalasi insiden."
+      ],
       "directory": "modules/health-medical",
       "variables": [
         {
@@ -1863,6 +1926,9 @@
       "name": "Konstruksi, Arsitektur & Teknik Sipil",
       "category": "operations",
       "description": "Kendali mutu dan fisik proyek sipil: penyusunan Rencana Kerja & Syarat (RKS), Bill of Quantities (BoQ), manajemen sub-kontraktor, kurva S jadwal, dan inspeksi K3 konstruksi.",
+      "security_considerations": [
+        "Risiko: rencana lokasi, detail akses, data pekerja, dan temuan keselamatan dapat menimbulkan dampak fisik, privasi, atau komersial; guardrail: klasifikasikan rencana/laporan, batasi data lokasi, dan eskalasi paparan kritis."
+      ],
       "directory": "modules/construction-civil",
       "variables": [
         {
@@ -1950,6 +2016,9 @@
       "name": "Manufaktur, K3 & Operasional Pabrik",
       "category": "governance",
       "description": "Zero Accident & efisiensi lantai pabrik: Job Safety Analysis (JSA), SOP mitigasi bahaya HSE, audit kepatuhan 5S/Kaizen, Overall Equipment Effectiveness (OEE), dan preventive maintenance.",
+      "security_considerations": [
+        "Risiko: catatan bahaya, insiden, kesehatan pekerja, dan keamanan fasilitas dapat membahayakan orang atau operasi; guardrail: batasi laporan, jaga integritas bukti, dan eskalasi ancaman segera."
+      ],
       "directory": "modules/manufacturing-hse",
       "variables": [
         {
@@ -2037,6 +2106,9 @@
       "name": "Kuliner, Restoran & Manajemen F&B",
       "category": "operations",
       "description": "Profitabilitas dapur & konsistensi rasa: formulasi kalkulasi Food Cost & COGS, resep baku berskala (standardized recipes), SOP higiene dapur HACCP, dan pengendalian waste harian.",
+      "security_considerations": [
+        "Risiko: informasi alergen, keamanan pangan, pemasok, dan akses dapur dapat membahayakan konsumen atau operasi; guardrail: lindungi ketertelusuran, batasi akses operasional, dan segera eskalasi insiden."
+      ],
       "directory": "modules/culinary-fnb",
       "variables": [
         {
@@ -2124,6 +2196,9 @@
       "name": "Agribisnis, Pertanian & Peternakan",
       "category": "operations",
       "description": "Manajemen siklus budidaya & panen terukur: jadwal pemupukan & irigasi presisi, ransum pakan ternak, pencatatan biaya pokok budidaya, dan protokol rantai dingin pasca-panen.",
+      "security_considerations": [
+        "Risiko: lokasi lahan, data pekerja, catatan panen, dan detail bahan kimia dapat membahayakan orang, aset, atau keamanan pangan; guardrail: batasi data lokasi/pribadi, lindungi catatan penanganan, dan tetapkan eskalasi."
+      ],
       "directory": "modules/agribusiness-farming",
       "variables": [
         {
@@ -2211,6 +2286,9 @@
       "name": "Manajemen Operasional UMKM & Ritel",
       "category": "growth",
       "description": "Akselerator usaha kecil & toko ritel: playbook fast-reply chat pelanggan, kalkulator penetapan harga jual HPP, pencatatan arus kas kasir harian, dan katalog promo broadcast berkala.",
+      "security_considerations": [
+        "Risiko: catatan arus kas, pelanggan, pembayaran, dan pemasok dapat membocorkan informasi keuangan atau pribadi; guardrail: batasi peran, hindari menyimpan rahasia pembayaran, rekonsiliasi perubahan, dan tetapkan retensi aman."
+      ],
       "directory": "modules/sme-business",
       "variables": [
         {
@@ -2298,16 +2376,43 @@
       "name": "Pertumbuhan Bisnis & Layanan Terpaket",
       "category": "growth",
       "description": "Harness manajemen tingkat Founder untuk positioning, layanan terpaket, akuisisi berulang, nilai recurring, retensi, kapasitas, dan pengukuran pertumbuhan.",
+      "security_considerations": [
+        "Risiko: strategi, wawasan pelanggan, harga, dan data outreach dapat membocorkan rencana rahasia atau informasi pribadi; guardrail: batasi akses, minimalkan data pelanggan, hormati persetujuan/opt-out, dan tinjau pengungkapan."
+      ],
       "directory": "modules/business-growth",
       "variables": [
-        { "key": "TARGET_CUSTOMER", "description": "Segmen pelanggan prioritas dan konteks pembeliannya" },
-        { "key": "CORE_PROBLEM", "description": "Masalah pelanggan yang dapat diamati dan biaya solusi saat ini" },
-        { "key": "OFFER_MODEL", "description": "Struktur layanan atau penawaran terpaket" },
-        { "key": "ACQUISITION_CHANNELS", "description": "Kanal akuisisi yang dipilih dan pemiliknya" },
-        { "key": "REVENUE_MODEL", "description": "Model pendapatan komersial dan recurring" },
-        { "key": "DELIVERY_CAPACITY", "description": "Kapasitas delivery, ekspektasi respons, dan batasan" },
-        { "key": "RETENTION_SIGNAL", "description": "Sinyal yang dapat diamati untuk nilai recurring dan kesehatan renewal" },
-        { "key": "DECISION_OWNER", "description": "Founder, CEO, atau pemilik usaha yang berwenang mengonfirmasi keputusan" }
+        {
+          "key": "TARGET_CUSTOMER",
+          "description": "Segmen pelanggan prioritas dan konteks pembeliannya"
+        },
+        {
+          "key": "CORE_PROBLEM",
+          "description": "Masalah pelanggan yang dapat diamati dan biaya solusi saat ini"
+        },
+        {
+          "key": "OFFER_MODEL",
+          "description": "Struktur layanan atau penawaran terpaket"
+        },
+        {
+          "key": "ACQUISITION_CHANNELS",
+          "description": "Kanal akuisisi yang dipilih dan pemiliknya"
+        },
+        {
+          "key": "REVENUE_MODEL",
+          "description": "Model pendapatan komersial dan recurring"
+        },
+        {
+          "key": "DELIVERY_CAPACITY",
+          "description": "Kapasitas delivery, ekspektasi respons, dan batasan"
+        },
+        {
+          "key": "RETENTION_SIGNAL",
+          "description": "Sinyal yang dapat diamati untuk nilai recurring dan kesehatan renewal"
+        },
+        {
+          "key": "DECISION_OWNER",
+          "description": "Founder, CEO, atau pemilik usaha yang berwenang mengonfirmasi keputusan"
+        }
       ],
       "readiness_checks": [
         "Positioning dan masalah pelanggan prioritas telah didefinisikan secara eksplisit",
@@ -2333,28 +2438,40 @@
           "name": "Positioning dan Fokus Pelanggan",
           "objective": "Memilih pelanggan prioritas, masalah yang dapat diamati, dan posisi pasar yang fokus.",
           "probing_guide": "Pisahkan bukti dari asumsi dan identifikasi biaya dari workaround pelanggan saat ini.",
-          "variables": ["TARGET_CUSTOMER", "CORE_PROBLEM"]
+          "variables": [
+            "TARGET_CUSTOMER",
+            "CORE_PROBLEM"
+          ]
         },
         {
           "phase": 2,
           "name": "Model Penawaran dan Delivery",
           "objective": "Mendefinisikan penawaran berulang dengan scope, kualitas delivery, kapasitas, dan asumsi margin yang eksplisit.",
           "probing_guide": "Perjelas hal yang termasuk, tidak termasuk, didelegasikan, diukur, dan dikenakan biaya tambahan.",
-          "variables": ["OFFER_MODEL", "DELIVERY_CAPACITY"]
+          "variables": [
+            "OFFER_MODEL",
+            "DELIVERY_CAPACITY"
+          ]
         },
         {
           "phase": 3,
           "name": "Mesin Akuisisi dan Konversi",
           "objective": "Memilih kanal akuisisi serta mendefinisikan tahap kualifikasi dan konversi.",
           "probing_guide": "Pilih kanal sesuai perilaku pembelian dan bedakan aktivitas dari traction tervalidasi.",
-          "variables": ["ACQUISITION_CHANNELS", "REVENUE_MODEL"]
+          "variables": [
+            "ACQUISITION_CHANNELS",
+            "REVENUE_MODEL"
+          ]
         },
         {
           "phase": 4,
           "name": "Sustainability dan Sign-off Eksekutif",
           "objective": "Mendefinisikan nilai recurring, sinyal retensi, KPI sustainability, dan kewenangan keputusan.",
           "probing_guide": "Tetapkan ritme review dan identifikasi ketergantungan pada Founder sebelum menyatakan operating model sehat.",
-          "variables": ["RETENTION_SIGNAL", "DECISION_OWNER"]
+          "variables": [
+            "RETENTION_SIGNAL",
+            "DECISION_OWNER"
+          ]
         }
       ],
       "domain_guardrails": [
@@ -2364,6 +2481,5 @@
         "WAJIB memisahkan sinyal ketergantungan pada Founder, nilai recurring, retensi, kapasitas, dan margin dalam catatan review"
       ]
     }
-
   }
 }
