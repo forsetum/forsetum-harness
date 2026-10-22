@@ -17,6 +17,7 @@ Dokumen ini berfungsi sebagai peta navigasi bagi pemangku kepentingan manusia da
 | **08-reference** | [glossary.md](08-reference/glossary.md) | Glosarium istilah proyek, akronim, dan singkatan |
 | **09-governance** | [acceptance-criteria.md](09-governance/acceptance-criteria.md) | Standar kualitas dan definisi selesai (definition of done) |
 | **09-governance** | [implementation-readiness.md](09-governance/implementation-readiness.md) | Gerbang kesiapan implementasi adaptif |
+| **09-governance** | [security-governance.md](09-governance/security-governance.md) | Baseline keamanan universal, concern modul, dan pemeriksaan readiness |
 | **09-governance** | [docs-maintenance-guide.md](09-governance/docs-maintenance-guide.md) | Panduan menjaga sinkronisasi dokumentasi |
 
 ---

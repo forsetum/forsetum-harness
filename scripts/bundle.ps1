@@ -93,7 +93,7 @@ try {
     Copy-Item -Path "$ModuleDir\*" -Destination $StagingDir -Recurse -Force
 
     # Keep core stitching targets intact when a legacy overlay ships stale copies.
-    foreach ($protectedFile in @('docs\INDEX.md', 'docs\08-reference\template-variables.md', 'docs\09-governance\implementation-readiness.md')) {
+    foreach ($protectedFile in @('docs\INDEX.md', 'docs\08-reference\template-variables.md', 'docs\09-governance\implementation-readiness.md', 'docs\09-governance\security-governance.md')) {
         $coreProtected = Join-Path $CoreDir $protectedFile
         if (Test-Path $coreProtected) {
             $stagingProtected = Join-Path $StagingDir $protectedFile
@@ -446,6 +446,13 @@ try {
     foreach ($check in @($ModuleMetadata.readiness_checks)) {
         $ReadinessTable += "| $check | $Module | $check | [ ] | Manifest readiness check |`n"
     }
+    $SecurityTable = @()
+    $securityIndex = 0
+    foreach ($concern in @($ModuleMetadata.security_considerations)) {
+        $securityIndex++
+        $SecurityTable += "- **${Module}:** $concern"
+        $ReadinessTable += "| Security concern $securityIndex assessed | $Module | Assess applicability, define a control, and specify verification for: $concern | [ ] | Record assessment and evidence in security-governance.md |`n"
+    }
     $ReadinessTable += "`n### Domain Guardrails`n`n"
     foreach ($guardrail in @($ModuleMetadata.domain_guardrails)) {
         $ReadinessTable += "- $guardrail`n"
@@ -479,6 +486,16 @@ try {
         $replacement = "<!-- MODULE_READINESS_START -->`n$ReadinessTable`n<!-- MODULE_READINESS_END -->"
         $newReadiness = [System.Text.RegularExpressions.Regex]::Replace($readinessContent, $pattern, $replacement)
         [System.IO.File]::WriteAllText($readinessPath, $newReadiness, [System.Text.Encoding]::UTF8)
+    }
+
+    # Stitch active-module security concerns into universal security governance.
+    $securityPath = Join-Path $StagingDir "docs\09-governance\security-governance.md"
+    if (Test-Path $securityPath) {
+        $securityContent = [System.IO.File]::ReadAllText($securityPath, [System.Text.Encoding]::UTF8)
+        $pattern = '(?s)<!-- MODULE_SECURITY_START -->.*?<!-- MODULE_SECURITY_END -->'
+        $replacement = "<!-- MODULE_SECURITY_START -->`n$($SecurityTable -join "`n")`n<!-- MODULE_SECURITY_END -->"
+        $newSecurity = [System.Text.RegularExpressions.Regex]::Replace($securityContent, $pattern, $replacement)
+        [System.IO.File]::WriteAllText($securityPath, $newSecurity, [System.Text.Encoding]::UTF8)
     }
 
     # Interpolate PROJECT_NAME

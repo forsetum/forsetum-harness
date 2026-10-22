@@ -20,3 +20,7 @@
 |---|---|---|---|---|
 | *None* | Core | Active | No active module variables | N/A |
 <!-- MODULE_VARS_END -->
+
+## 3. Security Metadata (Not Substitution Variables)
+
+Each manifest module defines a required `security_considerations` array. The bundler includes these domain-specific concerns in generated security governance and readiness documentation. These values are governance metadata, not project-specific secret or placeholder values.

@@ -9,6 +9,12 @@ Use this skill when a user wants to add or evaluate a Forsetum Harness in a
 repository. The skill is an adoption interface; the canonical templates,
 manifests, initializer, and validator remain authoritative.
 
+Every generated harness includes the universal security baseline and the
+selected module's `security_considerations`. During discovery, assess both
+before allowing `READY_FOR_PLAN`; before `READY_FOR_IMPLEMENTATION`, require a
+control and verification method for every applicable risk. Preserve justified
+non-applicability and human decisions about residual risks in project records.
+
 ## Hard Safety Gate
 
 ### Authority and target baseline

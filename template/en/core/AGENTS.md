@@ -34,6 +34,13 @@ Follow this strict phased loop:
 4. **Implement & Verify**: Work incrementally in bite-sized tasks. Test after each step. Provide automated or documented proof before claiming completion.
 5. **Document**: Update `backlog.md`, decision registers, and corresponding module documents.
 
+### Security Is a Cross-Cutting Requirement
+
+- Carry security considerations through discovery, analysis, planning, implementation, verification, operation, and change review for every project and active module.
+- Read `docs/09-governance/security-governance.md`; assess the universal baseline and every active module's `security_considerations` before entering `READY_FOR_PLAN`.
+- Before `READY_FOR_IMPLEMENTATION`, map each applicable risk to a control and a verification method. Record justified non-applicability and human-approved residual risks in the decision register. Unassessed or unresolved material risks keep the scope `NOT_READY`.
+- Do not claim that generated governance guarantees a secure system. Verify controls against the target project's actual behavior and approved scope.
+
 ## 3. Human Escalation & Boundaries
 
 ### Prime Rule: Human Authority and Brownfield Baseline

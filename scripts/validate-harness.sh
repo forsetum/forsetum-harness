@@ -104,6 +104,7 @@ CORE_PROJECT_FILES=(
   "docs/INDEX.md"
   "docs/08-reference/decision-register.md"
   "docs/08-reference/template-variables.md"
+  "docs/09-governance/security-governance.md"
   "docs/09-governance/implementation-readiness.md"
 )
 
@@ -381,7 +382,7 @@ validate_manifest_module() {
   local field
   local field_type
   local missing=0
-  for field in category variables persona interview_phases domain_guardrails readiness_checks directory; do
+  for field in category variables persona interview_phases domain_guardrails readiness_checks security_considerations directory; do
     if ! grep -Eq "^      \"${field}\":[[:space:]]*" <<<"${block}"; then
       printf '  [FAIL] Module %s is missing manifest field: %s\n' "${module_id}" "${field}" >&2
       missing=$((missing + 1))
@@ -393,12 +394,24 @@ validate_manifest_module() {
     missing=$((missing + 1))
   fi
 
-  for field_type in variables interview_phases domain_guardrails readiness_checks; do
+  for field_type in variables interview_phases domain_guardrails readiness_checks security_considerations; do
     if ! grep -Eq "^      \"${field_type}\":[[:space:]]*\[" <<<"${block}"; then
       printf '  [FAIL] Module %s field is not an array: %s\n' "${module_id}" "${field_type}" >&2
       missing=$((missing + 1))
     fi
   done
+  local security_count
+  security_count="$(awk '
+    /^      "security_considerations":[[:space:]]*\[[[:space:]]*\][,]?[[:space:]]*$/ { exit }
+    /^      "security_considerations":[[:space:]]*\[/ { active=1; next }
+    active && /^      \]/ { exit }
+    active && /^[[:space:]]*"/ { count++ }
+    END { print count + 0 }
+  ' <<<"${block}")"
+  if [[ "${security_count}" == 0 ]]; then
+    printf '  [FAIL] Module %s security_considerations must contain at least one item\n' "${module_id}" >&2
+    missing=$((missing + 1))
+  fi
   if ! grep -Eq '^      "persona":[[:space:]]*\{' <<<"${block}"; then
     printf '  [FAIL] Module %s field is not an object: persona\n' "${module_id}" >&2
     missing=$((missing + 1))
@@ -503,6 +516,7 @@ validate_modular_template() {
     "docs/08-reference/template-variables.md"
     "docs/08-reference/glossary.md"
     "docs/09-governance/acceptance-criteria.md"
+    "docs/09-governance/security-governance.md"
     "docs/09-governance/implementation-readiness.md"
     "docs/09-governance/docs-maintenance-guide.md"
   )

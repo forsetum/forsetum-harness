@@ -159,7 +159,8 @@ cp -R "${MODULE_DIR}/." "${STAGING_DIR}/"
 for protected_file in \
   "docs/INDEX.md" \
   "docs/08-reference/template-variables.md" \
-  "docs/09-governance/implementation-readiness.md"; do
+  "docs/09-governance/implementation-readiness.md" \
+  "docs/09-governance/security-governance.md"; do
   if [[ -f "${CORE_DIR}/${protected_file}" ]]; then
     mkdir -p "${STAGING_DIR}/$(dirname "${protected_file}")"
     cp "${CORE_DIR}/${protected_file}" "${STAGING_DIR}/${protected_file}"
@@ -560,6 +561,7 @@ while IFS= read -r line; do
 done <<<"${MODULE_BLOCK}"
 
 READINESS_TABLE=$'| Check Item | Module | Requirement | Status | Evidence / Notes |\n|---|---|---|---|---|\n'
+SECURITY_TABLE=""
 in_readiness=0
 while IFS= read -r line; do
   if [[ "${line}" =~ ^[[:space:]]+\"readiness_checks\": ]]; then in_readiness=1; continue; fi
@@ -570,6 +572,19 @@ while IFS= read -r line; do
     READINESS_TABLE+="| ${check} | ${MODULE_ID} | ${check} | [ ] | Manifest readiness check |"$'\n'
   fi
 done <<<"${MODULE_BLOCK}"
+security_items="$(awk '
+  /^      "security_considerations":[[:space:]]*\[[[:space:]]*\][,]?[[:space:]]*$/ { exit }
+  /^      "security_considerations":[[:space:]]*\[/ { in_security=1; next }
+  in_security && /^      \]/ { exit }
+  in_security && /^[[:space:]]*"/ { value=$0; sub(/^[[:space:]]*"/, "", value); sub(/",?([[:space:]]*)$/, "", value); print value }
+' <<<"${MODULE_BLOCK}")"
+security_index=0
+while IFS= read -r concern; do
+  [[ -n "${concern}" ]] || continue
+  security_index=$((security_index + 1))
+  SECURITY_TABLE+="- **${MODULE_ID}:** ${concern}"$'\n'
+  READINESS_TABLE+="| Security concern ${security_index} assessed | ${MODULE_ID} | Assess applicability, define a control, and specify verification for: ${concern} | [ ] | Record assessment and evidence in security-governance.md |"$'\n'
+done <<<"${security_items}"
 READINESS_TABLE+=$'\n### Domain Guardrails\n\n'
 in_guardrails=0
 while IFS= read -r line; do
@@ -582,7 +597,8 @@ done <<<"${MODULE_BLOCK}"
 # Stitch INDEX.md
 INDEX_FILE="${STAGING_DIR}/docs/INDEX.md"
 if [[ -f "${INDEX_FILE}" ]]; then
-  awk -v tbl="${INDEX_TABLE}" '
+  STITCH_TABLE="${INDEX_TABLE}" awk '
+    BEGIN { tbl = ENVIRON["STITCH_TABLE"] }
     /<!-- MODULE_DOCS_START -->/ {
       print $0
       print tbl
@@ -595,13 +611,15 @@ if [[ -f "${INDEX_FILE}" ]]; then
       next
     }
     !skip { print }
-  ' "${INDEX_FILE}" > "${INDEX_FILE}.tmp" && mv "${INDEX_FILE}.tmp" "${INDEX_FILE}"
+  ' "${INDEX_FILE}" > "${INDEX_FILE}.tmp"
+  mv "${INDEX_FILE}.tmp" "${INDEX_FILE}"
 fi
 
 # Stitch template-variables.md
 VARS_FILE="${STAGING_DIR}/docs/08-reference/template-variables.md"
 if [[ -f "${VARS_FILE}" ]]; then
-  awk -v tbl="${VARS_TABLE}" '
+  STITCH_TABLE="${VARS_TABLE}" awk '
+    BEGIN { tbl = ENVIRON["STITCH_TABLE"] }
     /<!-- MODULE_VARS_START -->/ {
       print $0
       print tbl
@@ -614,13 +632,15 @@ if [[ -f "${VARS_FILE}" ]]; then
       next
     }
     !skip { print }
-  ' "${VARS_FILE}" > "${VARS_FILE}.tmp" && mv "${VARS_FILE}.tmp" "${VARS_FILE}"
+  ' "${VARS_FILE}" > "${VARS_FILE}.tmp"
+  mv "${VARS_FILE}.tmp" "${VARS_FILE}"
 fi
 
 # Stitch implementation-readiness.md
 READINESS_FILE="${STAGING_DIR}/docs/09-governance/implementation-readiness.md"
 if [[ -f "${READINESS_FILE}" ]]; then
-  awk -v tbl="${READINESS_TABLE}" '
+  STITCH_TABLE="${READINESS_TABLE}" awk '
+    BEGIN { tbl = ENVIRON["STITCH_TABLE"] }
     /<!-- MODULE_READINESS_START -->/ {
       print $0
       print tbl
@@ -633,7 +653,29 @@ if [[ -f "${READINESS_FILE}" ]]; then
       next
     }
     !skip { print }
-  ' "${READINESS_FILE}" > "${READINESS_FILE}.tmp" && mv "${READINESS_FILE}.tmp" "${READINESS_FILE}"
+  ' "${READINESS_FILE}" > "${READINESS_FILE}.tmp"
+  mv "${READINESS_FILE}.tmp" "${READINESS_FILE}"
+fi
+
+# Stitch active-module security concerns into universal security governance.
+SECURITY_FILE="${STAGING_DIR}/docs/09-governance/security-governance.md"
+if [[ -f "${SECURITY_FILE}" ]]; then
+  STITCH_TABLE="${SECURITY_TABLE}" awk '
+    BEGIN { tbl = ENVIRON["STITCH_TABLE"] }
+    /<!-- MODULE_SECURITY_START -->/ {
+      print $0
+      print tbl
+      skip = 1
+      next
+    }
+    /<!-- MODULE_SECURITY_END -->/ {
+      skip = 0
+      print $0
+      next
+    }
+    !skip { print }
+  ' "${SECURITY_FILE}" > "${SECURITY_FILE}.tmp"
+  mv "${SECURITY_FILE}.tmp" "${SECURITY_FILE}"
 fi
 
 # Interpolate PROJECT_NAME if specified
