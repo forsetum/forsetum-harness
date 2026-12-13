@@ -22,10 +22,11 @@ incomplete approval without changing the
 target. All targets are isolated temporary fixtures, including paths with
 spaces.
 
-GitHub Actions runs Ubuntu Bash, macOS Bash 4+, Windows Git Bash, Windows
-PowerShell 5.1, and Windows PowerShell 7 separately. The workflow requires all
-jobs to pass and uploads OS/shell versions, commit IDs, and logs even after a
-failure. Pull request source CI also checks that CLI/skill changes update their
+GitHub Actions runs the four supported environments: Ubuntu Bash, Windows Git
+Bash, Windows PowerShell 5.1, and Windows PowerShell 7. macOS is outside the
+supported product scope. The workflow requires all four jobs to pass and
+uploads OS/shell versions, commit IDs, and logs even after a failure. Pull
+request source CI also checks that CLI/skill changes update their
 required documentation, that template paths change in both languages, and that
 readiness and workflow fixtures pass. Source-maintainer CI additionally checks
 exporter private boundaries; the public package tests itself without depending

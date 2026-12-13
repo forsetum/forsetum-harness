@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Git 2.25 or newer.
-- Bash 4.0+ on Linux, macOS, or Git Bash, or PowerShell 5.1+ on Windows.
+- Bash 4.0+ on Linux or Git Bash on Windows, or PowerShell 5.1+ on Windows.
 
 ## Initialize
 

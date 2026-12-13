@@ -101,7 +101,7 @@ define relevant readiness requirements.
 
 All 27 canonical modules are approved for public distribution in English and
 Indonesian, including `business-growth`. See the [module catalog](docs/modules.md)
-for the complete list. The curated package now includes all 27 approved modules and a five-environment
+for the complete list. The curated package now includes all 27 approved modules and a four-environment
 CI workflow. Actual CI results are recorded separately from package generation. This approval does
 not publish internal project documentation, customer data, or credentials.
 

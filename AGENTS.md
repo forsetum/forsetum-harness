@@ -4,7 +4,7 @@ This file governs work in the self-contained Forsetum Harness product repository
 GitLab `iddevops-lab/forsetum-harness` is the canonical product source; GitHub
 `forsetum/forsetum-harness` is its public distribution and contribution entry
 point. Canonical-source cutover remains pending the exact-commit approval and
-five-environment CI evidence described in [repository synchronization](docs/repository-sync.md).
+four-environment CI evidence described in [repository synchronization](docs/repository-sync.md).
 
 Use canonical `scripts/` and `template/` sources. Build generated skill runtime
 with the native builders; never author it independently. Keep English and
