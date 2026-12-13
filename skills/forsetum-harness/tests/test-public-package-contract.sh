@@ -71,7 +71,7 @@ for language in en id; do
   mkdir -p "$persona_work/$language"
   awk -v language="$language" -v output="$persona_work/$language" \
     -f "$REPO_ROOT/scripts/render-persona-catalog.awk" "$REPO_ROOT/template/$language/manifest.json"
-  diff -r "$persona_work/$language" "$SKILL_DIR/references/personas/$language" \
+  diff -r --strip-trailing-cr "$persona_work/$language" "$SKILL_DIR/references/personas/$language" \
     >/dev/null || fail "$language persona references drift from the canonical manifest"
 done
 
