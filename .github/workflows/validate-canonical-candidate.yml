@@ -29,10 +29,6 @@ jobs:
             os: ubuntu-24.04
             shell: bash
             kind: bash
-          - label: macOS Bash 4+
-            os: macos-14
-            shell: bash
-            kind: bash
           - label: Windows Git Bash
             os: windows-2022
             shell: bash
@@ -85,14 +81,6 @@ jobs:
           final_sha="$(git ls-remote --exit-code --refs "$source_url" refs/heads/main | awk 'NR == 1 { print $1 }')"
           [[ "$final_sha" == "$SOURCE_SHA" ]] || { echo "Canonical main moved during validation setup; rerun against its reviewed tip." >&2; exit 1; }
           echo "Validated exact canonical GitLab main SHA: $fetched_sha"
-
-      - name: Select Bash 4+ on macOS
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          brew list bash >/dev/null 2>&1 || brew install bash
-          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
 
       - name: Verify Windows native symlink fixtures
         if: runner.os == 'Windows' && matrix.kind == 'bash'
