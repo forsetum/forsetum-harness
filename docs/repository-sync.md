@@ -10,8 +10,8 @@ only that history may be transferred to GitHub.
 
 Canonical-source cutover is not activated yet. A maintainer must review the
 concrete candidate commit and record successful GitHub Actions evidence for that
-exact SHA in all five environments: Ubuntu Bash, macOS Bash 4+, Windows Git
-Bash, Windows PowerShell 5.1 and Windows PowerShell 7. Local Linux results do
+exact SHA in all four supported environments: Ubuntu Bash, Windows Git Bash,
+Windows PowerShell 5.1 and Windows PowerShell 7. Local Linux results do
 not satisfy this gate. Review repository identity, complete reachable history,
 license, scope and the exact destination SHA before approving a shared-main
 update. An earlier candidate's green run cannot approve a changed candidate.
@@ -30,7 +30,7 @@ or publish an existing private repository or its historical objects.
    the tool deliberately has no repository override option.
 2. Protect canonical `main` and release tags and retain GitHub required pull
    request review and required checks. `Linux Validation` and `Windows PowerShell
-   Validation` aggregate all five GitHub environments. Do not remove or bypass
+   Validation` aggregate all four supported GitHub environments. Do not remove or bypass
    these requirements to make synchronization succeed. A blocked push stops the
    process; agree a reviewed, protection-compatible integration path first.
 3. Provision a dedicated SSH identity externally with the minimum access needed

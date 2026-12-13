@@ -27,11 +27,14 @@ is verified and documented afterward.
 The English and Indonesian template libraries each contain 11 domain modules,
 combined with a universal governance core.
 
-## Supported Environments
+## Historical Environment Evidence
 
-Bash 4.0+ is supported on Linux, macOS, and Git Bash. PowerShell 7.6.6 has
-passed the handoff regression test on Linux. Windows PowerShell 5.1 and native
-Windows path behavior remain untested and are not claimed as supported here.
+At the initial release, Bash 4.0+ was tested on Linux, macOS, and Git Bash.
+PowerShell 7.6.6 passed the handoff regression test on Linux. Windows
+PowerShell 5.1 and native Windows path behavior were untested at that time.
+This is historical test evidence; macOS is not a currently supported target.
+See [testing compatibility](testing-compatibility.md) for the current support
+matrix.
 
 ## Known Limitations
 

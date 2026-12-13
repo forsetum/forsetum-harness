@@ -9,7 +9,7 @@ Repositori ini dikelola di bawah tata kelola **AI Agent Harness** yang mengoordi
 ## 1. Panduan Cepat (Quickstart)
 
 ### Prasyarat
-- Terminal OS Native (Linux, macOS, Git Bash, atau Windows PowerShell)
+- Terminal native di Linux atau Windows (Git Bash atau Windows PowerShell)
 - Runtime AI Agent (Cursor, Claude Code, Hermes Agent, OpenClaw, atau Antigravity)
 
 ### Struktur Proyek
@@ -34,7 +34,7 @@ Saat membuka proyek ini bersama AI coding agent:
 
 Jalankan skrip validator proyek untuk memverifikasi integritas dokumentasi, registrasi placeholder, dan keabsahan tautan:
 
-**POSIX Shell (Linux / macOS / Git Bash):**
+**POSIX Shell (Linux / Git Bash):**
 ```bash
 ./scripts/validate-harness.sh
 ```

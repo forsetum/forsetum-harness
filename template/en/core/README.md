@@ -9,7 +9,7 @@ This repository is governed by an **AI Agent Harness** that coordinates work bet
 ## 1. Quickstart
 
 ### Prerequisites
-- Native OS Terminal (Linux, macOS, Git Bash, or Windows PowerShell)
+- Native terminal on Linux or Windows (Git Bash or Windows PowerShell)
 - AI Agent runtime (Cursor, Claude Code, Hermes Agent, OpenClaw, or Antigravity)
 
 ### Project Structure
@@ -34,7 +34,7 @@ When opening this project with an AI coding agent:
 
 Run the project verification script to ensure documentation integrity, placeholder registration, and link validity:
 
-**POSIX Shell (Linux / macOS / Git Bash):**
+**POSIX Shell (Linux / Git Bash):**
 ```bash
 ./scripts/validate-harness.sh
 ```

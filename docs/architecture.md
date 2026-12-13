@@ -48,7 +48,7 @@ synchronization tool uses a fresh bare repository, fixed remote identities,
 exact approved source SHA and expected destination SHA, and one explicit main
 or release-tag ref per operation. It cannot mirror, force push or delete refs.
 
-Cutover remains pending exact-candidate review, all five GitHub CI environments
+Cutover remains pending exact-candidate review, all four supported GitHub CI environments
 and externally configured protected credentials/branch rules. Existing private
 history stays separate and is retained. Recovery uses canonical revert commits
 and reviewed forward synchronization. See the [runbook](repository-sync.md) and

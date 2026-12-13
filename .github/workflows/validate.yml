@@ -25,10 +25,6 @@ jobs:
             os: ubuntu-24.04
             shell: bash
             kind: bash
-          - label: macOS Bash 4+
-            os: macos-14
-            shell: bash
-            kind: bash
           - label: Windows Git Bash
             os: windows-2022
             shell: bash
@@ -50,18 +46,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select Bash 4+ on macOS
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          mkdir -p evidence
-          {
-            uname -a
-            brew list bash >/dev/null 2>&1 || brew install bash
-            echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
-          } 2>&1 | tee evidence/bash-setup.log
 
       - name: Verify native Windows symlink fixtures
         if: runner.os == 'Windows' && matrix.kind == 'bash'
@@ -86,7 +70,6 @@ jobs:
         run: |
           set -Eeuo pipefail
           mkdir -p evidence
-          # macOS default bash is 3.2; invoke the selected executable explicitly.
           {
             uname -a
             gate_bash="$(command -v bash)"
@@ -126,7 +109,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  # Preserve existing required-check names while gating on all five environments.
+  # Preserve existing required-check names while gating on all four supported environments.
   linux-validation:
     name: Linux Validation
     runs-on: ubuntu-24.04
@@ -138,7 +121,7 @@ jobs:
           RESULT: ${{ needs.compatibility.result }}
         run: |
           test "$RESULT" = success
-          echo 'All five compatibility jobs passed.'
+          echo 'All four supported compatibility jobs passed.'
 
   windows-powershell-validation:
     name: Windows PowerShell Validation
@@ -151,4 +134,4 @@ jobs:
           RESULT: ${{ needs.compatibility.result }}
         run: |
           test "$RESULT" = success
-          echo 'All five compatibility jobs passed.'
+          echo 'All four supported compatibility jobs passed.'

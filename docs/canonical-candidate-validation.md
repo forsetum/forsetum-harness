@@ -20,10 +20,10 @@ After this workflow has been merged into GitHub `main` and the protected environ
 1. Open **Actions → Validate canonical GitLab candidate → Run workflow** and select `main`.
 2. Enter the full lowercase 40-character SHA of the GitLab `main` candidate.
 3. Have an authorized reviewer approve the protected environment gate.
-4. Confirm all five jobs pass for the same logged SHA: Ubuntu Bash, macOS Bash 4+, Windows Git Bash, Windows PowerShell 5.1, and Windows PowerShell 7.
+4. Confirm all four supported jobs pass for the same logged SHA: Ubuntu Bash, Windows Git Bash, Windows PowerShell 5.1, and Windows PowerShell 7.
 5. Record the exact SHA and run link in the canonical review record. If GitLab main advances before synchronization, validate and review the new tip again.
 
-The fetch step checks that the requested SHA is the GitLab main tip before and after a shallow fetch. Any mismatch stops the run. The workflow can only proceed when dispatched from GitHub `main`. A workflow-only pull request cannot run this manual workflow; merge it first, configure the environment, then dispatch it from `main`. The ordinary five-environment workflow still validates the pull request itself.
+The fetch step checks that the requested SHA is the GitLab main tip before and after a shallow fetch. Any mismatch stops the run. The workflow can only proceed when dispatched from GitHub `main`. A workflow-only pull request cannot run this manual workflow; merge it first, configure the environment, then dispatch it from `main`. The ordinary four-environment workflow still validates the pull request itself.
 
 ## Source handling
 
