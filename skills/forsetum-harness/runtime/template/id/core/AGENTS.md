@@ -9,24 +9,28 @@
 - Pemilik Keputusan Utama: `{{DECISION_OWNER}}`
 - Modul Domain Aktif: Lihat `docs/INDEX.md` dan `docs/08-reference/template-variables.md`
 
-### Urutan Membaca Wajib
+### Bacaan untuk tugas aktif
 
-Sebelum mengusulkan atau mengeksekusi modifikasi non-trivial, agen WAJIB membaca:
-
-1. `README.md` (Gambaran Umum Proyek & Panduan Cepat)
-2. `docs/INDEX.md` (Peta Induk Dokumentasi)
-3. `docs/00-overview/mission.md` (Misi, Ruang Lingkup, dan Metrik Keberhasilan)
-4. Dokumentasi Modul Domain Aktif yang tercantum di `docs/INDEX.md`
-5. `docs/08-reference/decision-register.md` (Catatan Keputusan Resmi)
-6. `docs/09-governance/implementation-readiness.md` (Status Gerbang Kesiapan)
+Mulai dari brief operator dan `docs/INDEX.md`. Saat melanjutkan tugas, baca checkpoint yang terindeks dan periksa kembali sumbernya. Buka misi, keputusan, dan referensi domain bila memengaruhi hasil yang diminta. Sebelum planning atau implementasi, periksa catatan keamanan dan readiness yang berlaku. Untuk tugas kecil rangkum scope, bukti, keputusan, dan verifikasi dalam satu catatan tugas terindeks.
 
 ## 2. Alur Kerja Universal AI Agent
 
 Ikuti siklus bertahap yang ketat ini:
 **Understand → Analyze → Discover → Ask/Confirm Decisions → Readiness Gate → Plan → Ask/Confirm Plan → Implement → Verify → Document**.
 
-1. **Understand & Analyze (Pahami & Analisis)**: Periksa berkas ruang kerja, dokumentasi aktif, dan riwayat komit sebelumnya.
-2. **Discover & Ask (Temukan & Tanya)**: Identifikasi spesifikasi yang hilang, ambiguitas, atau trade-off. Sajikan 2–3 opsi konkret beserta 1 rekomendasi terbaik. Dilarang mengarang arsitektur atau aturan bisnis tanpa konfirmasi.
+Catat tahap workflow saat ini secara terpisah dari readiness dan otorisasi
+eksekusi. Readiness menyatakan apakah transisi berikutnya diizinkan, bukan
+progres atau penyelesaian. Simpan setiap plan sebagai artefak Markdown yang
+terindeks dengan satu status kanonik, bukti, acceptance criteria, langkah
+verifikasi dan rollback, checkpoint, blocker, dan next action. Sebelum
+melanjutkan, bandingkan checkpoint dengan kondisi repository dan laporkan drift
+yang relevan. Handoff blocker menyertakan bukti, dampak, pekerjaan independen
+yang aman, opsi, rekomendasi beralasan, keputusan manusia yang diperlukan, dan
+kondisi untuk melanjutkan.
+
+1. **Understand → Analyze → Discover (Pahami → Analisis → Temukan)**: Rumuskan hasil yang diminta, periksa workspace dan baseline terdokumentasi, lalu temukan fakta dan bukti yang belum ada.
+2. **Ask/Confirm Decisions (Tanyakan/Konfirmasi Keputusan)**: Selesaikan spesifikasi yang hilang, ambiguitas, dan trade-off bersama manusia. Sajikan 2–3 opsi konkret beserta 1 rekomendasi terbaik. Dilarang mengarang arsitektur atau aturan bisnis tanpa konfirmasi.
+   - Gunakan objective dan probing guide fase interview yang dihasilkan untuk modul aktif sebagai panduan; catat fakta yang belum terkonfirmasi sebagai unknown, jangan mengisinya dengan tebakan.
 3. **Readiness Gate (Gerbang Kesiapan)**:
    - `NOT_READY`: Status bawaan (default). Implementasi tindakan/kode dilarang keras.
    - `READY_FOR_PLAN`: Diizinkan hanya setelah seluruh kebutuhan inti dan keputusan di `decision-register.md` terkonfirmasi.

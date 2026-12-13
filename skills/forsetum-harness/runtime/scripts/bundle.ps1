@@ -432,10 +432,13 @@ try {
         $VarsTable += "- **Target users:** $($ModuleMetadata.persona.target_user_title)`n"
     }
     if ($ModuleMetadata.interview_phases) {
-        $VarsTable += "`n### Interview Phases`n`n| Phase | Name | Variables |`n|---|---|---|`n"
+        $VarsTable += "`n### Interview Phases`n`n| Phase | Name | Objective | Probing Guide | Variables |`n|---|---|---|---|---|`n"
         foreach ($phase in @($ModuleMetadata.interview_phases)) {
             $phaseVariables = (@($phase.variables) -join ', ')
-            $VarsTable += "| $($phase.phase) | $($phase.name) | $phaseVariables |`n"
+            $phaseName = ([string]$phase.name).Replace('|', '\|')
+            $phaseObjective = ([string]$phase.objective).Replace('|', '\|')
+            $phaseProbe = ([string]$phase.probing_guide).Replace('|', '\|')
+            $VarsTable += "| $($phase.phase) | $phaseName | $phaseObjective | $phaseProbe | $phaseVariables |`n"
         }
     }
 
@@ -443,10 +446,10 @@ try {
 | Check Item | Module | Requirement | Status | Evidence / Notes |
 |---|---|---|---|---|
 "@
+    $SecurityTable = @()
     foreach ($check in @($ModuleMetadata.readiness_checks)) {
         $ReadinessTable += "| $check | $Module | $check | [ ] | Manifest readiness check |`n"
     }
-    $SecurityTable = @()
     $securityIndex = 0
     foreach ($concern in @($ModuleMetadata.security_considerations)) {
         $securityIndex++
@@ -488,7 +491,7 @@ try {
         [System.IO.File]::WriteAllText($readinessPath, $newReadiness, [System.Text.Encoding]::UTF8)
     }
 
-    # Stitch active-module security concerns into universal security governance.
+    # Stitch active-module security concerns into the universal security governance.
     $securityPath = Join-Path $StagingDir "docs\09-governance\security-governance.md"
     if (Test-Path $securityPath) {
         $securityContent = [System.IO.File]::ReadAllText($securityPath, [System.Text.Encoding]::UTF8)

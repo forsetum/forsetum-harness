@@ -8,16 +8,6 @@ implementation and tooling: it gives repository-aware AI agents the context,
 decisions, constraints, readiness gates, and verification workflow they need
 before they change a project.
 
-## Source and Contribution Ownership
-
-GitLab `iddevops-lab/forsetum-harness` is the canonical product source. GitHub
-`forsetum/forsetum-harness` is the public distribution and contribution entry
-point. Maintainers review imported GitHub changes in GitLab before synchronizing
-the approved canonical SHA downstream. Canonical-source cutover is pending
-review of the exact candidate and successful evidence from all five GitHub CI
-environments. See the [repository runbook](docs/repository-sync.md),
-[contribution guide](CONTRIBUTING.md) and [public decisions](docs/decisions.md).
-
 ## Quick Start
 
 ### Install as an Agent Skill
@@ -43,6 +33,10 @@ this repository.
 These are intended public installation commands. The recorded local-path
 installation probe timed out; successful installation from the public GitHub
 revision has not yet been recorded.
+
+### Start with your brief
+
+Invoke the installed skill with a concrete task and the documents you want it to consider. It selects a primary expert, consults complementary expertise when needed and prepares one evidence-backed draft in chat. Review the draft before requesting a bootstrap preview. See [Agent integration](docs/agent-integration.md).
 
 ### Use the CLI Directly
 
@@ -77,19 +71,23 @@ agreements explicit and leaves the resulting artifacts in the project.
 The harness is a set of local Markdown governance artifacts and scripts. A
 universal governance core is combined with one domain module through a
 manifest-driven overlay. The initializer and bundler create a project-local
-harness with universal security governance and selected-module security concerns;
-the validator checks structure, links, manifest metadata, and registered placeholders.
+harness; the validator checks structure, links, and registered placeholders.
 
 ## Governance Workflow
 
 ```text
-Understand → Analyze → Discover → Ask Decisions → Readiness Gate
-→ Plan → Implement → Verify → Document
+Understand → Analyze → Discover → Ask/Confirm Decisions → Readiness Gate
+→ Plan → Ask/Confirm Plan → Implement → Verify → Document
 ```
 
-The No-Invention Rule requires agents to use known facts and confirmed human
-decisions rather than inventing architecture or requirements. The Adaptive
-Readiness Gate lets each domain define relevant readiness requirements.
+The skill starts from the operator's brief, loads a compact language-specific
+expert index, and opens only the relevant expert guidance. One main agent
+combines complementary expertise when a task crosses domains and drafts the
+needed governance from repository evidence. Small tasks can use a concise,
+indexed note instead of a full project dossier. The No-Invention Rule requires
+agents to use known facts and confirmed human decisions rather than inventing
+architecture or requirements. The Adaptive Readiness Gate lets each domain
+define relevant readiness requirements.
 
 ## Core Principles
 
@@ -147,12 +145,6 @@ The equivalent Windows command is:
 ```powershell
 powershell -File .\scripts\validate-harness.ps1 -All
 ```
-
-For complete source and package checks, run `bash scripts/test-product.sh` or
-`./scripts/test-product.ps1` in native PowerShell. Build an installable skill to
-a new destination with `bash scripts/build-skill.sh --output /tmp/forsetum-skill`
-or `./scripts/build-skill.ps1 -Output C:\temp\forsetum-skill`.
-See [testing compatibility](docs/testing-compatibility.md) for prerequisites.
 
 ## Forsetum Uses Forsetum
 

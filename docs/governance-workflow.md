@@ -3,8 +3,8 @@
 The canonical workflow is:
 
 ```text
-Understand → Analyze → Discover → Ask Decisions → Readiness Gate
-→ Plan → Implement → Verify → Document
+Understand → Analyze → Discover → Ask/Confirm Decisions → Readiness Gate
+→ Plan → Ask/Confirm Plan → Implement → Verify → Document
 ```
 
 | Stage | Purpose | Expected output |
@@ -12,9 +12,10 @@ Understand → Analyze → Discover → Ask Decisions → Readiness Gate
 | Understand | Frame the request and success condition | Scope and known context |
 | Analyze | Inspect the existing project | Constraints and affected areas |
 | Discover | Find missing facts | Evidence and open questions |
-| Ask Decisions | Resolve choices with the human | Recorded decisions |
+| Ask/Confirm Decisions | Resolve choices with the human | Recorded decisions |
 | Readiness Gate | Check required conditions | Ready state or blockers |
 | Plan | Describe the approved work | Reviewable implementation plan |
+| Ask/Confirm Plan | Obtain explicit approval for the plan | Approved plan or revision request |
 | Implement | Make approved changes | Updated project artifacts |
 | Verify | Test outcomes and invariants | Verification evidence |
 | Document | Record what changed and remains | Durable handoff |
@@ -24,13 +25,14 @@ requirements, or facts. Human decisions are authoritative. The Adaptive
 Readiness Gate selects relevant requirements by module and domain rather than
 forcing every project through unrelated checks.
 
-Security is a cross-cutting readiness requirement. During discovery, assess the
-universal security baseline and every selected module's `security_considerations`
-before `READY_FOR_PLAN`. Before `READY_FOR_IMPLEMENTATION`, map each applicable
-risk to an owner, control, and verification method. Record justified
-non-applicability and human decisions for accepted residual risks; keep the
-scope `NOT_READY` while material risks remain unassessed or unresolved. This
-governance supports review and does not guarantee that a target system is secure.
+Record the current workflow stage separately from readiness. `NOT_READY`,
+`READY_FOR_PLAN`, and `READY_FOR_IMPLEMENTATION` describe whether the next
+transition is allowed; they do not describe progress or completion. Plan
+approval and an explicit instruction to execute are separate human decisions.
+Every plan is a durable, indexed Markdown artifact with one canonical status,
+scope, decisions, evidence, acceptance criteria, verification and rollback
+steps, progress checkpoint, blockers, and next action. Before resuming one,
+compare its checkpoint with the current repository and report relevant drift.
 
 Forsetum is a framework for thinking and working; it does not override human
 intent or approved scope. In a brownfield project, existing code,
@@ -44,6 +46,14 @@ changes. Destructive actions always require explicit human approval for the
 specific action. This approval gate applies before the affected target is
 mutated.
 
-An agent should pause when a decision is unresolved or a readiness blocker
-prevents safe progress. Completion means the requested outcome and evidence
-exist; passing a gate alone is not completion.
+When blocked, report observed evidence, impact, safe independent work, options
+and trade-offs, a recommendation, the decision needed from the human, and the
+condition that allows work to continue. Completion means the requested outcome
+and evidence exist; passing a gate alone is not completion.
+
+For discovery, the installed skill opens the compact expert index for the
+operator's language, then reads details only for selected experts. The main
+agent can combine expertise in one conversation; selecting an expert does not
+add a scaffold module or authorize a change. Small tasks can use a short,
+indexed note in the same workflow. The existing adoption preview and approval
+gates still apply before target files are changed.

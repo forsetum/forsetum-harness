@@ -548,15 +548,45 @@ if [[ -n "${persona_title}${persona_role}${persona_users}" ]]; then
   [[ -n "${persona_users}" ]] && VARS_TABLE+="- **Target users:** ${persona_users}"$'\n'
 fi
 
-VARS_TABLE+=$'\n### Interview Phases\n\n| Phase | Name |\n|---|---|\n'
+VARS_TABLE+=$'\n### Interview Phases\n\n| Phase | Name | Objective | Probing Guide | Variables |\n|---|---|---|---|---|\n'
 current_phase=''
 current_phase_name=''
+current_phase_objective=''
+current_phase_probe=''
+current_phase_variables=''
+in_phase_variables=0
 while IFS= read -r line; do
   if [[ "${line}" =~ \"phase\":\ ([0-9]+) ]]; then current_phase="${BASH_REMATCH[1]}"; fi
   if [[ "${line}" =~ \"name\":\ \"([^\"]*)\" ]] && [[ -n "${current_phase}" ]]; then
     current_phase_name="${BASH_REMATCH[1]}"
-    VARS_TABLE+="| ${current_phase} | ${current_phase_name} |"$'\n'
+  fi
+  if [[ "${line}" =~ \"objective\":\ \"([^\"]*)\" ]] && [[ -n "${current_phase}" ]]; then
+    current_phase_objective="${BASH_REMATCH[1]}"
+  fi
+  if [[ "${line}" =~ \"probing_guide\":\ \"([^\"]*)\" ]] && [[ -n "${current_phase}" ]]; then
+    current_phase_probe="${BASH_REMATCH[1]}"
+  fi
+  if [[ "${line}" =~ ^[[:space:]]+\"variables\":\ \[ ]]; then
+    in_phase_variables=1
+    continue
+  fi
+  if (( in_phase_variables == 1 )); then
+    if [[ "${line}" =~ \"([A-Z0-9_]+)\" ]]; then
+      current_phase_variables+="${BASH_REMATCH[1]}, "
+    fi
+    [[ "${line}" =~ ^[[:space:]]+\] ]] && in_phase_variables=0
+  fi
+  if [[ -n "${current_phase}" && "${line}" =~ ^[[:space:]]{8}\},?$ ]]; then
+    current_phase_variables="${current_phase_variables%, }"
+    current_phase_name="${current_phase_name//|/\\|}"
+    current_phase_objective="${current_phase_objective//|/\\|}"
+    current_phase_probe="${current_phase_probe//|/\\|}"
+    VARS_TABLE+="| ${current_phase} | ${current_phase_name} | ${current_phase_objective} | ${current_phase_probe} | ${current_phase_variables} |"$'\n'
     current_phase=''
+    current_phase_name=''
+    current_phase_objective=''
+    current_phase_probe=''
+    current_phase_variables=''
   fi
 done <<<"${MODULE_BLOCK}"
 
@@ -572,11 +602,17 @@ while IFS= read -r line; do
     READINESS_TABLE+="| ${check} | ${MODULE_ID} | ${check} | [ ] | Manifest readiness check |"$'\n'
   fi
 done <<<"${MODULE_BLOCK}"
+
 security_items="$(awk '
   /^      "security_considerations":[[:space:]]*\[[[:space:]]*\][,]?[[:space:]]*$/ { exit }
   /^      "security_considerations":[[:space:]]*\[/ { in_security=1; next }
   in_security && /^      \]/ { exit }
-  in_security && /^[[:space:]]*"/ { value=$0; sub(/^[[:space:]]*"/, "", value); sub(/",?([[:space:]]*)$/, "", value); print value }
+  in_security && /^[[:space:]]*"/ {
+    value=$0
+    sub(/^[[:space:]]*"/, "", value)
+    sub(/"[,]*[[:space:]]*$/, "", value)
+    print value
+  }
 ' <<<"${MODULE_BLOCK}")"
 security_index=0
 while IFS= read -r concern; do
@@ -657,7 +693,7 @@ if [[ -f "${READINESS_FILE}" ]]; then
   mv "${READINESS_FILE}.tmp" "${READINESS_FILE}"
 fi
 
-# Stitch active-module security concerns into universal security governance.
+# Stitch active-module security concerns into the universal security governance.
 SECURITY_FILE="${STAGING_DIR}/docs/09-governance/security-governance.md"
 if [[ -f "${SECURITY_FILE}" ]]; then
   STITCH_TABLE="${SECURITY_TABLE}" awk '

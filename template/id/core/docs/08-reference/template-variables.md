@@ -24,3 +24,5 @@
 ## 3. Metadata Keamanan (Bukan Variabel Substitusi)
 
 Setiap modul pada manifest mendefinisikan array `security_considerations` yang wajib. Bundler menyertakan concern domain tersebut ke dalam dokumen tata kelola keamanan dan readiness hasil generate. Nilai ini adalah metadata governance, bukan rahasia atau nilai placeholder proyek.
+
+Untuk discovery, gunakan bagian Module Persona dan Interview Phases hasil generate. Cari fakta dari proyek terlebih dahulu dan catat keputusan manusia yang memengaruhi tugas aktif.

@@ -4,6 +4,13 @@ This document serves as the navigation map for human stakeholders and AI agents 
 
 ---
 
+### Choose documents for the current decision
+
+- New brief: read the mission when the intended outcome is unclear. For a domain interview, consult the module persona and interview phases in the variable registry.
+- CLI example edit: locate the command definition, usage example and their checks. If behavior changes, also open applicable compatibility decisions and tests.
+- Authentication or persisted data: consult the relevant security controls, authorization decisions or recovery procedures before planning.
+- Resume: follow the active plan link, recheck the evidence in its latest checkpoint and open other references only for affected decisions.
+
 ## 1. Core Documentation (Universal)
 
 | Section | Document | Description |
@@ -19,6 +26,7 @@ This document serves as the navigation map for human stakeholders and AI agents 
 | **09-governance** | [`docs/09-governance/implementation-readiness.md`](file:///docs/09-governance/implementation-readiness.md) | Adaptive 2-tier implementation readiness gate |
 | **09-governance** | [`docs/09-governance/security-governance.md`](file:///docs/09-governance/security-governance.md) | Universal security baseline, module concerns, and readiness checks |
 | **09-governance** | [`docs/09-governance/docs-maintenance-guide.md`](file:///docs/09-governance/docs-maintenance-guide.md) | Rules for keeping documentation synchronized |
+| **09-governance** | [`docs/09-governance/plan-lifecycle.md`](file:///docs/09-governance/plan-lifecycle.md) | Durable plan records, checkpoints, continuation, and blocker handoff |
 
 ---
 

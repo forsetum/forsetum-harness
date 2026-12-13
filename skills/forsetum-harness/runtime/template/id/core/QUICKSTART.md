@@ -24,9 +24,7 @@ Buka folder hasil ekstrak ini sebagai root workspace pada editor atau terminal A
 Buka sesi chat baru dengan AI agent Anda dan masukkan prompt pembuka berikut:
 
 ```text
-Tolong baca AGENTS.md dan docs/INDEX.md secara menyeluruh.
-Tinjau status kesiapan saat ini pada docs/09-governance/implementation-readiness.md.
-Konfirmasikan pemahaman aturan ini dan tanyakan fitur atau backlog task mana yang ingin kita kerjakan pertama kali.
+Gunakan skill Forsetum Harness untuk brief saya. Baca AGENTS.md lalu pilih sumber yang relevan melalui indeks. Gunakan ahli utama dan ahli pendamping jika diperlukan. Tampilkan satu draf dan keputusan yang membutuhkan masukan saya.
 ```
 
 ### Langkah 3: Sesuaikan Variabel Proyek (Opsional)

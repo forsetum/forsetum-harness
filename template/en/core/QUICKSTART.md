@@ -24,9 +24,7 @@ Open this directory as your root workspace in your AI editor or terminal.
 Start a new chat session with your AI agent and use the following opening prompt:
 
 ```text
-Please read AGENTS.md and docs/INDEX.md thoroughly.
-Review the current readiness status in docs/09-governance/implementation-readiness.md.
-Acknowledge the rules and ask me which feature or backlog task we should work on first.
+Use the Forsetum Harness skill with my brief. Read AGENTS.md and use the index to select relevant evidence. Apply the primary expert and any complementary expert needed. Show me one draft and the decisions that need my input.
 ```
 
 ### Step 3: Customize Project Variables (Optional)

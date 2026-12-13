@@ -6,6 +6,15 @@
 
 - Status yang Diizinkan: `NOT_READY` (Status bawaan pemblokir), `READY_FOR_PLAN`, `READY_FOR_IMPLEMENTATION`.
 - Perubahan status wajib memenuhi seluruh kriteria checklist terkait yang terverifikasi.
+- Catat tahap workflow dan otorisasi eksekusi secara terpisah dari nilai readiness ini.
+- `READY_FOR_PLAN` mengizinkan penyusunan plan. `READY_FOR_IMPLEMENTATION` memerlukan plan yang disetujui, acceptance criteria yang dapat diuji, dan perintah verifikasi yang tercatat. Kedua nilai ini tidak dengan sendirinya mengotorisasi eksekusi.
+- Catat penyelesaian sebagai progres berbukti; jangan menambahkan status penyelesaian ke dalam status readiness.
+
+## Cakupan klaim kesiapan
+
+Secara default klaim kesiapan mencakup seluruh proyek. Untuk membatasi klaim pada satu pekerjaan, tambahkan baris seperti ``- Readiness Scope: `Peluncuran penagihan` ``. Dokumen tetap masuk cakupan kecuali dikecualikan secara eksplisit dalam catatan ini. Gunakan satu baris per dokumen, misalnya ``- Scope Exclusion: `docs/marketing/launch.md` | Penjadwalan kampanye masuk rilis berikutnya``. Gunakan path relatif yang persis dari root repositori dan catat alasannya.
+
+Misi, dokumen inti tata kelola dan referensi, serta plan aktif selalu berlaku. Registri variabel dapat mempertahankan definisi placeholder. Catat setiap risiko material terbuka pada penilaian keamanan dengan ``- Risiko Material: `OPEN` `` beserta dampak dan penanggung jawabnya. Tutup penilaian dengan bukti dan catat keputusan manusia untuk risiko residual yang diterima. Periksa setiap field dan kriteria kesiapan yang wajib untuk pekerjaan tersebut sebelum mengajukan klaim.
 
 ---
 
@@ -30,3 +39,10 @@
 |---|---|---|---|---|
 | *None* | Core | Tidak ada checklist modul domain tambahan | [x] | Khusus core |
 <!-- MODULE_READINESS_END -->
+
+## Bukti plan untuk `READY_FOR_IMPLEMENTATION`
+
+- Dokumen Plan: `TBD`
+- Persetujuan Plan oleh Manusia: `PENDING`
+- Acceptance Criteria: `NOT_REVIEWED`
+- Perintah Verifikasi: `NOT_RECORDED`
