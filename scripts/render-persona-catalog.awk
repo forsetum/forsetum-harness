@@ -19,6 +19,10 @@ BEGIN {
     print "| ID | " label("Expertise", "Keahlian") " | " label("Use for", "Kegunaan") " |" > catalog
     print "| --- | --- | --- |" > catalog
 }
+{
+    # Windows Git checkouts may convert canonical LF files to CRLF.
+    sub(/\r$/, "")
+}
 /^  "modules": \{/ { modules = 1; next }
 modules && /^  \},?$/ { modules = 0; next }
 !modules { next }
