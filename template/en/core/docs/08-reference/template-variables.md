@@ -24,3 +24,5 @@
 ## 3. Security Metadata (Not Substitution Variables)
 
 Each manifest module defines a required `security_considerations` array. The bundler includes these domain-specific concerns in generated security governance and readiness documentation. These values are governance metadata, not project-specific secret or placeholder values.
+
+For discovery, use the generated Module Persona and Interview Phases sections. Resolve facts from the project first and record human decisions that affect this task.

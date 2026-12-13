@@ -4,6 +4,13 @@ Dokumen ini berfungsi sebagai peta navigasi bagi pemangku kepentingan manusia da
 
 ---
 
+### Pilih dokumen sesuai keputusan yang sedang dibuat
+
+- Brief baru: baca misi jika hasil yang dituju belum jelas. Untuk wawancara domain, gunakan persona modul dan fase wawancara di registri variabel.
+- Koreksi contoh CLI: cari definisi perintah, contoh penggunaan dan pemeriksaannya. Jika perilaku berubah, periksa juga keputusan kompatibilitas serta pengujian terkait.
+- Autentikasi atau data persisten: periksa kontrol keamanan, keputusan otorisasi atau prosedur pemulihan yang relevan sebelum planning.
+- Melanjutkan pekerjaan: buka tautan plan aktif, periksa bukti di checkpoint terakhir, lalu buka referensi tambahan untuk keputusan yang terdampak.
+
 ## 1. Dokumentasi Inti (Universal Core)
 
 | Bagian | Dokumen | Deskripsi |
@@ -19,6 +26,7 @@ Dokumen ini berfungsi sebagai peta navigasi bagi pemangku kepentingan manusia da
 | **09-governance** | [implementation-readiness.md](09-governance/implementation-readiness.md) | Gerbang kesiapan implementasi adaptif |
 | **09-governance** | [security-governance.md](09-governance/security-governance.md) | Baseline keamanan universal, concern modul, dan pemeriksaan readiness |
 | **09-governance** | [docs-maintenance-guide.md](09-governance/docs-maintenance-guide.md) | Panduan menjaga sinkronisasi dokumentasi |
+| **09-governance** | [plan-lifecycle.md](09-governance/plan-lifecycle.md) | Catatan plan, checkpoint, kelanjutan, dan handoff blocker |
 
 ---
 

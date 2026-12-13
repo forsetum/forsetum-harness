@@ -64,6 +64,17 @@ manifest_ids=$(awk '
 catalog_ids=$(sed -nE 's/^\| `([^`]+)` \|.*/\1/p' "$SKILL_DIR/references/profile-catalog.md" | LC_ALL=C sort)
 [[ "$manifest_ids" == "$catalog_ids" ]] || fail 'profile routing catalog must cover all 27 canonical module IDs'
 
+# Persona detail files are generated from the approved bilingual manifests.
+persona_work=$(mktemp -d "${TMPDIR:-/tmp}/forsetum-persona-contract.XXXXXX")
+trap 'rm -rf -- "$persona_work"' EXIT
+for language in en id; do
+  mkdir -p "$persona_work/$language"
+  awk -v language="$language" -v output="$persona_work/$language" \
+    -f "$REPO_ROOT/scripts/render-persona-catalog.awk" "$REPO_ROOT/template/$language/manifest.json"
+  diff -r "$persona_work/$language" "$SKILL_DIR/references/personas/$language" \
+    >/dev/null || fail "$language persona references drift from the canonical manifest"
+done
+
 discoverable_count=$(find "$SKILL_DIR" -type f -name SKILL.md | wc -l)
 [[ "$discoverable_count" -eq 1 ]] || fail "expected exactly one discoverable SKILL.md in package source, found ${discoverable_count}"
 

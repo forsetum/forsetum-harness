@@ -95,6 +95,11 @@ business-growth
 
 The product gate requires exactly these 27 IDs in both canonical manifests.
 
+The skill package contains a compact persona index for each language and a
+detail file per approved module. These references are rendered from the
+corresponding manifest persona, interview, and guardrail metadata; package
+tests compare the checked-in references with that generated output.
+
 Reviewed adapters and references beside the entry point are package content.
 Private plans, repository metadata, credentials, and unlisted files are not.
 

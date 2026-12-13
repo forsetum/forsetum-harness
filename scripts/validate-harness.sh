@@ -106,6 +106,7 @@ CORE_PROJECT_FILES=(
   "docs/08-reference/template-variables.md"
   "docs/09-governance/security-governance.md"
   "docs/09-governance/implementation-readiness.md"
+  "docs/09-governance/plan-lifecycle.md"
 )
 
 # 1. Validate file presence
@@ -400,15 +401,15 @@ validate_manifest_module() {
       missing=$((missing + 1))
     fi
   done
-  local security_count
-  security_count="$(awk '
+  if awk '
     /^      "security_considerations":[[:space:]]*\[[[:space:]]*\][,]?[[:space:]]*$/ { exit }
-    /^      "security_considerations":[[:space:]]*\[/ { active=1; next }
-    active && /^      \]/ { exit }
-    active && /^[[:space:]]*"/ { count++ }
-    END { print count + 0 }
-  ' <<<"${block}")"
-  if [[ "${security_count}" == 0 ]]; then
+    /^      "security_considerations":[[:space:]]*\[/ { in_security=1; next }
+    in_security && /^      \]/ { exit }
+    in_security && /^[[:space:]]*"[^"[:space:]]/ { found=1; exit }
+    END { exit(found ? 0 : 1) }
+  ' <<<"${block}"; then
+    :
+  else
     printf '  [FAIL] Module %s security_considerations must contain at least one item\n' "${module_id}" >&2
     missing=$((missing + 1))
   fi
@@ -515,10 +516,11 @@ validate_modular_template() {
     "docs/08-reference/decision-register.md"
     "docs/08-reference/template-variables.md"
     "docs/08-reference/glossary.md"
-    "docs/09-governance/acceptance-criteria.md"
     "docs/09-governance/security-governance.md"
+    "docs/09-governance/acceptance-criteria.md"
     "docs/09-governance/implementation-readiness.md"
     "docs/09-governance/docs-maintenance-guide.md"
+    "docs/09-governance/plan-lifecycle.md"
   )
 
   for rel in "${CORE_FILES[@]}"; do
@@ -606,6 +608,76 @@ validate_root() {
   return 0
 }
 
+# Each exemption names one existing document. Everything else stays in scope.
+validate_readiness_documents() {
+  local target="$1" record="$2" plan="$3" line scope='' rel reason file
+  local scope_pattern='^- Readiness Scope: `([^`]+)`$'
+  local exclusion_pattern='^- Scope Exclusion: `(docs/[^`]+\.md)` \| (.+)$'
+  local unresolved='\{\{[A-Z0-9_]+\}\}'
+  local -A exclusions=()
+  local -a files=(AGENTS.md README.md)
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    case "$line" in
+      '- Readiness Scope:'*)
+        if [[ -n "$scope" || ! "$line" =~ $scope_pattern ]]; then
+          printf '  [FAIL] Invalid or duplicate Readiness Scope.\n' >&2; return 1
+        fi
+        scope="${BASH_REMATCH[1]}"
+        if [[ ! "$scope" =~ [^[:space:]] || "$scope" =~ ^(TBD|PENDING|UNKNOWN)$ ]]; then
+          printf '  [FAIL] Name the readiness scope.\n' >&2; return 1
+        fi ;;
+      '- Scope Exclusion:'*)
+        if [[ ! "$line" =~ $exclusion_pattern ]]; then
+          printf '  [FAIL] Each scope exclusion needs a document and reason.\n' >&2; return 1
+        fi
+        rel="${BASH_REMATCH[1]}"; reason="${BASH_REMATCH[2]}"
+        case "$rel" in
+          docs/00-overview/mission.md|docs/INDEX.md|docs/08-reference/*|docs/09-governance/*|"$plan")
+            printf '  [FAIL] Mandatory readiness document: %s\n' "$rel" >&2; return 1 ;;
+        esac
+        if [[ ! "$reason" =~ [^[:space:]] || "$reason" =~ ^[[:space:]]*(TBD|UNKNOWN|PENDING)[[:space:]]*$ || -n "${exclusions[$rel]+set}" ]]; then
+          printf '  [FAIL] Invalid or duplicate exclusion: %s\n' "$rel" >&2; return 1
+        fi
+        exclusions["$rel"]="$reason" ;;
+    esac
+  done < "$record"
+  if [[ -z "$scope" && ${#exclusions[@]} -gt 0 ]]; then
+    printf '  [FAIL] Exclusions require a named scope.\n' >&2; return 1
+  fi
+  printf '  Readiness scope: %s\n' "${scope:-global}"
+  if [[ -n "$scope" ]]; then
+    if [[ ! -s "$target/docs/09-governance/security-governance.md" ]]; then
+      printf '  [FAIL] Named readiness requires the baseline security assessment.\n' >&2; return 1
+    fi
+    files+=(backlog.md QUICKSTART.md)
+    if [[ -n "$plan" && "$plan" != TBD ]]; then
+      if [[ "$plan" == /* || "$plan" == *'..'* || "$plan" == *'\'* || "$plan" == *:* || "$plan" == *$'\n'* || "$plan" != *.md || ! -f "$target/$plan" ]]; then
+        printf '  [FAIL] Invalid active plan path.\n' >&2; return 1
+      fi
+      files+=("$plan")
+    fi
+  fi
+  while IFS= read -r -d '' file; do
+    files+=("${file#"$target/"}")
+  done < <(find "$target/docs" -type f -name '*.md' ! -name 'template-variables.md' -print0)
+  for rel in "${files[@]}"; do
+    if [[ -n "${exclusions[$rel]+set}" ]]; then
+      printf '  Excluded %s | %s\n' "$rel" "${exclusions[$rel]}"
+      unset 'exclusions[$rel]'; continue
+    fi
+    if [[ ! -r "$target/$rel" ]] || grep -qE "$unresolved" "$target/$rel"; then
+      printf '  [FAIL] Missing readiness evidence or unresolved project field: %s\n' "$rel" >&2; return 1
+    fi
+    if [[ -n "$scope" ]] && grep -iEq '^- (Material Risk|Risiko Material): `(OPEN|UNRESOLVED|PENDING|UNKNOWN|TBD)`' "$target/$rel"; then
+      printf '  [FAIL] Unresolved material risk in %s\n' "$rel" >&2; return 1
+    fi
+  done
+  if (( ${#exclusions[@]} )); then
+    printf '  [FAIL] Scope exclusion does not match a project document: %s\n' "${!exclusions[@]}" >&2; return 1
+  fi
+}
+
 # 6. Validate instantiated consumer repository
 validate_instantiated() {
   local target="$1"
@@ -619,11 +691,45 @@ validate_instantiated() {
     fi
   done
 
-  local remaining
-  remaining="$(grep -rnE '\{\{[A-Z0-9_]+\}\}' "${target}/AGENTS.md" "${target}/README.md" "${target}/docs" 2>/dev/null || true)"
-  if [[ -n "${remaining}" ]]; then
-    printf '  [FAIL] Unreplaced placeholder(s) found in instantiated project:\n%s\n' "${remaining}" >&2
+  local readiness_file="${target}/docs/09-governance/implementation-readiness.md"
+  local readiness_heading_count readiness_state pending_line plan_path
+  readiness_heading_count="$(grep -Ec '^## (Current Readiness Status|Status Kesiapan Saat Ini):' "${readiness_file}" || true)"
+  readiness_state="$(sed -nE 's/^## (Current Readiness Status|Status Kesiapan Saat Ini): `([^`]+)`$/\2/p' "${readiness_file}")"
+  if [[ "${readiness_heading_count}" -ne 1 || ! "${readiness_state}" =~ ^(NOT_READY|READY_FOR_PLAN|READY_FOR_IMPLEMENTATION)$ ]]; then
+    printf '  [FAIL] Readiness must have exactly one recognized active status heading.\n' >&2
     err=$((err + 1))
+  elif [[ "${readiness_state}" != NOT_READY ]]; then
+    while IFS= read -r pending_line; do
+      [[ "${readiness_state}" == READY_FOR_PLAN && ( "${pending_line,,}" == *'before implementation'* || "${pending_line,,}" == *'sebelum implementasi'* ) ]] && continue
+      printf '  [FAIL] Readiness evidence is incomplete: %s\n' "${pending_line%%|*}" >&2
+      err=$((err + 1))
+    done < <(grep -E '\|[[:space:]]*\[[[:space:]]\][[:space:]]*\|' "${readiness_file}" || true)
+    if [[ "${readiness_state}" == READY_FOR_IMPLEMENTATION ]]; then
+      if grep -Eq '^- Human Plan Approval: `APPROVED`$|^- Persetujuan Plan oleh Manusia: `APPROVED`$' "${readiness_file}"; then :; else
+        printf '  [FAIL] READY_FOR_IMPLEMENTATION requires recorded human plan approval.\n' >&2
+        err=$((err + 1))
+      fi
+      if grep -Eq '^- Acceptance Criteria: `TESTABLE`$' "${readiness_file}"; then :; else
+        printf '  [FAIL] READY_FOR_IMPLEMENTATION requires testable acceptance criteria.\n' >&2
+        err=$((err + 1))
+      fi
+      if grep -Eq '^- Verification Commands: `RECORDED`$|^- Perintah Verifikasi: `RECORDED`$' "${readiness_file}"; then :; else
+        printf '  [FAIL] READY_FOR_IMPLEMENTATION requires recorded verification commands.\n' >&2
+        err=$((err + 1))
+      fi
+      plan_path="$(sed -nE 's/^- Plan Document: `([^`]+)`$/\1/p; s/^- Dokumen Plan: `([^`]+)`$/\1/p' "${readiness_file}")"
+      if [[ -z "${plan_path}" || "${plan_path}" == /* || "${plan_path}" == *'..'* || ! -f "${target}/${plan_path}" ]]; then
+        printf '  [FAIL] READY_FOR_IMPLEMENTATION requires an existing repository-relative plan document.\n' >&2
+        err=$((err + 1))
+      fi
+    fi
+  fi
+
+  if [[ "${readiness_state:-}" == NOT_READY ]]; then
+    printf '  [PASS] Scaffold remains NOT_READY; project placeholders are retained for discovery.\n'
+  else
+    plan_path="$(sed -nE 's/^- (Plan Document|Dokumen Plan): `([^`]+)`$/\2/p' "$readiness_file")"
+    validate_readiness_documents "$target" "$readiness_file" "$plan_path" || err=$((err + 1))
   fi
 
   validate_links "${target}" || err=$((err + 1))

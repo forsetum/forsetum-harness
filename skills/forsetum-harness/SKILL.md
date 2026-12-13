@@ -5,9 +5,43 @@ description: Safely guide adoption of a Forsetum Harness in an existing reposito
 
 # Forsetum Harness Adoption
 
-Use this skill when a user wants to add or evaluate a Forsetum Harness in a
-repository. The skill is an adoption interface; the canonical templates,
-manifests, initializer, and validator remain authoritative.
+Use this skill when an operator wants to prepare project governance, resume a
+documented decision, or adopt a Forsetum Harness. The skill is an adoption
+interface; canonical templates, manifests, initializer, and validator remain
+authoritative.
+
+## Start from the operator's brief
+
+1. Read the request and the instructions or documents the operator supplied.
+   Treat them as project evidence and follow the target's governance. When
+   resuming work, open the indexed checkpoint and recheck its evidence against
+   current sources before continuing.
+2. Open only the matching [Indonesian expert index](references/personas/id/index.md)
+   or [English expert index](references/personas/en/index.md). Select one
+   primary expert for the requested outcome. Add another only when a specific
+   decision or deliverable needs complementary expertise. Ask one focused
+   question if materially different interpretations remain; explain any gap if
+   no expert fits.
+3. The main agent uses the selected expert guidance in the same conversation.
+   Open only each selected detail file, state the selected IDs and their
+   contributions, and use the project index to locate relevant evidence. On
+   brownfield work, cite existing code, configuration, tests, or decisions
+   before asking for facts. Separate confirmed greenfield requirements from
+   open decisions.
+4. Prepare one reviewable draft in chat with the outcome and boundaries,
+   sourced facts, open decisions, risks, acceptance criteria, and verification.
+   Reference existing documents by path. For a small task, use a short,
+   indexed task note; do not require a full project dossier. Ask only questions
+   that affect the next decision, and include a checkpoint and next action when
+   the work should be resumed later.
+5. Keep discovery read-only. If the operator requests adoption, recommend one
+   scaffold module separately from the discovery experts, then follow the
+   safety gate below. Expert selection does not authorize writes or add a
+   module. Show how proposed documents map to the reviewed draft before any
+   bootstrap approval.
+
+For a direct, fully specified bootstrap request, use the supplied brief and
+confirmed decisions and proceed to the preview without repeating discovery.
 
 Every generated harness includes the universal security baseline and the
 selected module's `security_considerations`. During discovery, assess both

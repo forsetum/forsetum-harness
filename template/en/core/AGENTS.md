@@ -9,24 +9,27 @@
 - Primary Decision Owner: `{{DECISION_OWNER}}`
 - Active Domain Module: Refer to `docs/INDEX.md` and `docs/08-reference/template-variables.md`
 
-### Mandatory Reading Order
+### Reading for the active task
 
-Before proposing or executing any non-trivial modification, the agent MUST read:
-
-1. `README.md` (Project Overview & Quickstart)
-2. `docs/INDEX.md` (Master Document Map)
-3. `docs/00-overview/mission.md` (Mission, Scope, and Success Metrics)
-4. Active Domain Module Documentation listed in `docs/INDEX.md`
-5. `docs/08-reference/decision-register.md` (Recorded Architectural Decisions)
-6. `docs/09-governance/implementation-readiness.md` (Readiness Gate Status)
+Start with the operator brief and `docs/INDEX.md`. On resume, read the indexed task checkpoint and recheck its cited sources. Open the mission, decisions and domain references when they affect the requested outcome. Before planning or implementation consult the applicable security and readiness records. For a small task keep scope, evidence, decisions and verification in one indexed task record.
 
 ## 2. Universal Agent Working Mode
 
 Follow this strict phased loop:
 **Understand → Analyze → Discover → Ask/Confirm Decisions → Readiness Gate → Plan → Ask/Confirm Plan → Implement → Verify → Document**.
 
-1. **Understand & Analyze**: Inspect workspace files, active documentation, and past commits.
-2. **Discover & Ask**: Identify missing specifications, ambiguities, or trade-offs. Present 2–3 concrete options with one recommended option. Never invent architecture or unconfirmed requirements.
+Record the current workflow stage separately from readiness and execution
+authorization. Readiness answers whether the next transition is allowed; it is
+not a progress or completion status. Persist each plan as an indexed Markdown
+artifact with one canonical status, evidence, acceptance criteria, verification
+and rollback steps, a checkpoint, blockers, and a next action. Before resuming,
+compare the checkpoint with the repository and report relevant drift. A blocked
+handoff includes evidence, impact, safe independent work, options, a reasoned
+recommendation, the human decision needed, and the condition for resuming.
+
+1. **Understand → Analyze → Discover**: Frame the requested outcome, inspect the workspace and documented baseline, then identify missing facts and evidence.
+2. **Ask/Confirm Decisions**: Resolve missing specifications, ambiguities, and trade-offs with the human. Present 2–3 concrete options with one recommended option. Never invent architecture or unconfirmed requirements.
+   - Use the selected module's generated interview phase objectives and probing guides as prompts; record unconfirmed facts as unknown rather than filling them in.
 3. **Readiness Gate**:
    - `NOT_READY`: Default state. Implementation is strictly prohibited.
    - `READY_FOR_PLAN`: Allowed only after all core requirements and decisions in `decision-register.md` are confirmed.
@@ -39,7 +42,7 @@ Follow this strict phased loop:
 - Carry security considerations through discovery, analysis, planning, implementation, verification, operation, and change review for every project and active module.
 - Read `docs/09-governance/security-governance.md`; assess the universal baseline and every active module's `security_considerations` before entering `READY_FOR_PLAN`.
 - Before `READY_FOR_IMPLEMENTATION`, map each applicable risk to a control and a verification method. Record justified non-applicability and human-approved residual risks in the decision register. Unassessed or unresolved material risks keep the scope `NOT_READY`.
-- Do not claim that generated governance guarantees a secure system. Verify controls against the target project's actual behavior and approved scope.
+- Do not claim that the generated governance guarantees a secure system. Verify controls against the target project's actual behavior and approved scope.
 
 ## 3. Human Escalation & Boundaries
 

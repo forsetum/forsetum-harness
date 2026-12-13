@@ -90,7 +90,8 @@ $CoreProjectFiles = @(
     "docs/08-reference/decision-register.md",
     "docs/08-reference/template-variables.md",
     "docs/09-governance/security-governance.md",
-    "docs/09-governance/implementation-readiness.md"
+    "docs/09-governance/implementation-readiness.md",
+    "docs/09-governance/plan-lifecycle.md"
 )
 
 function Test-TemplateFiles {
@@ -413,6 +414,113 @@ function Test-RootHarness {
     return $true
 }
 
+function Test-ReadinessDocuments([string]$Dir, [string]$Content) {
+    $root = (Get-Item -LiteralPath $Dir).FullName
+    $scope = ''
+    $exclusions = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    $plans = [regex]::Matches($Content, '(?m)^- (?:Plan Document|Dokumen Plan): `([^`]+)`$')
+    $plan = if ($plans.Count -eq 1) { $plans[0].Groups[1].Value } else { '' }
+    foreach ($line in ($Content -split "`n")) {
+        if ($line -clike '- Readiness Scope:*') {
+            if ($scope -or $line -cnotmatch '^- Readiness Scope: `([^`]+)`$') {
+                Write-Host '  [FAIL] Invalid or duplicate Readiness Scope.'; return $false
+            }
+            $scope = $Matches[1]
+            if (-not $scope.Trim() -or $scope.Trim() -match '^(TBD|PENDING|UNKNOWN)$') {
+                Write-Host '  [FAIL] Name the readiness scope.'; return $false
+            }
+        } elseif ($line -clike '- Scope Exclusion:*') {
+            if ($line -cnotmatch '^- Scope Exclusion: `(docs/[^`]+\.md)` \| (.+)$') {
+                Write-Host '  [FAIL] Each scope exclusion needs a document and reason.'; return $false
+            }
+            $rel = $Matches[1]; $reason = $Matches[2].Trim()
+            if ($rel -eq $plan -or $rel -match '^docs/(00-overview/mission\.md$|INDEX\.md$|08-reference/|09-governance/)') {
+                Write-Host "  [FAIL] Mandatory readiness document: $rel"; return $false
+            }
+            if (-not $reason -or $reason -match '^(TBD|UNKNOWN|PENDING)$' -or $exclusions.ContainsKey($rel)) {
+                Write-Host "  [FAIL] Invalid or duplicate exclusion: $rel"; return $false
+            }
+            $exclusions.Add($rel, $reason)
+        }
+    }
+    $files = @('AGENTS.md', 'README.md')
+    if ($scope) {
+        Write-Host "  Readiness scope: $scope"
+        if (-not (Test-Path -LiteralPath (Join-Path $root 'docs/09-governance/security-governance.md') -PathType Leaf)) {
+            Write-Host '  [FAIL] Named readiness requires the baseline security assessment.'; return $false
+        }
+        $files += @('backlog.md', 'QUICKSTART.md')
+        if ($plans.Count -gt 1 -or ($plan -and $plan -ne 'TBD' -and ($plan -match '(\\|:|^/|\.\.)' -or $plan -notmatch '\.md$' -or -not (Test-Path -LiteralPath (Join-Path $root $plan) -PathType Leaf)))) {
+            Write-Host '  [FAIL] Invalid active plan path.'; return $false
+        }
+        if ($plan -and $plan -ne 'TBD') { $files += $plan }
+    } else {
+        if ($exclusions.Count) { Write-Host '  [FAIL] Exclusions require a named scope.'; return $false }
+        Write-Host '  Readiness scope: global'
+    }
+    $files += @(Get-ChildItem -LiteralPath (Join-Path $root 'docs') -File -Recurse -Filter '*.md' |
+        Where-Object { $_.Name -ne 'template-variables.md' } |
+        ForEach-Object { $_.FullName.Substring($root.TrimEnd('/','\').Length + 1).Replace('\','/') })
+    foreach ($rel in $files) {
+        if ($exclusions.ContainsKey($rel)) {
+            Write-Host "  Excluded $rel | $($exclusions[$rel])"
+            [void]$exclusions.Remove($rel); continue
+        }
+        $file = Join-Path $root $rel
+        if (Select-String -LiteralPath $file -CaseSensitive -Quiet -Pattern '\{\{[A-Z0-9_]+\}\}') {
+            Write-Host "  [FAIL] Unresolved project field: $rel"; return $false
+        }
+        if ($scope -and (Select-String -LiteralPath $file -Quiet -Pattern '^- (Material Risk|Risiko Material): `(OPEN|UNRESOLVED|PENDING|UNKNOWN|TBD)`')) {
+            Write-Host "  [FAIL] Unresolved material risk in $rel"; return $false
+        }
+    }
+    if ($exclusions.Count) { Write-Host '  [FAIL] Scope exclusion does not match a project document.'; return $false }
+    return $true
+}
+
+function Test-InstantiatedReadiness([string]$Dir) {
+    $readinessPath = Join-Path $Dir 'docs/09-governance/implementation-readiness.md'
+    $content = (Get-Content -LiteralPath $readinessPath -Raw) -replace "`r`n", "`n"
+    $headings = [regex]::Matches($content, '(?m)^## (?:Current Readiness Status|Status Kesiapan Saat Ini):')
+    $states = [regex]::Matches($content, '(?m)^## (?:Current Readiness Status|Status Kesiapan Saat Ini): `([^`]+)`$')
+    if ($headings.Count -ne 1 -or $states.Count -ne 1 -or $states[0].Groups[1].Value -notin @('NOT_READY', 'READY_FOR_PLAN', 'READY_FOR_IMPLEMENTATION')) {
+        Write-Host '  [FAIL] Readiness must have exactly one recognized active status heading.' -ForegroundColor Red
+        return $false
+    }
+    $state = $states[0].Groups[1].Value
+    $ok = $true
+    if ($state -ne 'NOT_READY') {
+        $pending = [regex]::Matches($content, '(?m)^.*\|\s*\[\s*\]\s*\|.*$')
+        foreach ($match in $pending) {
+            $line = $match.Value
+            if ($state -eq 'READY_FOR_PLAN' -and $line -match '(?i)(before implementation|sebelum implementasi)') { continue }
+            Write-Host "  [FAIL] Readiness evidence is incomplete: $($line.Split('|')[1].Trim())" -ForegroundColor Red
+            $ok = $false
+        }
+    }
+    if ($state -eq 'READY_FOR_IMPLEMENTATION') {
+        if ($content -notmatch '(?m)^- (?:Human Plan Approval: `APPROVED`|Persetujuan Plan oleh Manusia: `APPROVED`)$') {
+            Write-Host '  [FAIL] READY_FOR_IMPLEMENTATION requires recorded human plan approval.' -ForegroundColor Red
+            $ok = $false
+        }
+        if ($content -notmatch '(?m)^- Acceptance Criteria: `TESTABLE`$') {
+            Write-Host '  [FAIL] READY_FOR_IMPLEMENTATION requires testable acceptance criteria.' -ForegroundColor Red
+            $ok = $false
+        }
+        if ($content -notmatch '(?m)^- (?:Verification Commands: `RECORDED`|Perintah Verifikasi: `RECORDED`)$') {
+            Write-Host '  [FAIL] READY_FOR_IMPLEMENTATION requires recorded verification commands.' -ForegroundColor Red
+            $ok = $false
+        }
+        $planMatch = [regex]::Match($content, '(?m)^- (?:Plan Document|Dokumen Plan): `([^`]+)`$')
+        if (-not $planMatch.Success -or [IO.Path]::IsPathRooted($planMatch.Groups[1].Value) -or $planMatch.Groups[1].Value -match '(^|[/\\])\.\.([/\\]|$)' -or -not (Test-Path -LiteralPath (Join-Path $Dir $planMatch.Groups[1].Value) -PathType Leaf)) {
+            Write-Host '  [FAIL] READY_FOR_IMPLEMENTATION requires an existing repository-relative plan document.' -ForegroundColor Red
+            $ok = $false
+        }
+    }
+    if ($ok -and $state -ne 'NOT_READY') { $ok = Test-ReadinessDocuments $Dir $content }
+    return $ok
+}
+
 # Main routing logic
 try {
     if ($All -or ($PSCmdlet.ParameterSetName -eq 'All')) {
@@ -470,6 +578,10 @@ try {
             exit 1
         }
         $pass = (Test-TemplateFiles -Dir $Target) -and (Test-TemplateLinks -Dir $Target)
+        if ($Mode -eq 'instantiated') {
+            $pass = $pass -and (Test-InstantiatedReadiness -Dir $Target)
+
+        }
         if (-not $pass) { exit 1 }
         Write-Host "SUCCESS: Target directory validated!" -ForegroundColor Green
     }
