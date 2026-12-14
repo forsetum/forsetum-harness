@@ -28,26 +28,38 @@ or publish an existing private repository or its historical objects.
    organization/repository identity in their authenticated settings. Review both
    SSH URLs below. An identity change requires human review and a code change;
    the tool deliberately has no repository override option.
-2. Protect canonical `main` and release tags and retain GitHub required pull
-   request review and required checks. `Linux Validation` and `Windows PowerShell
-   Validation` aggregate all four supported GitHub environments. Do not remove or bypass
-   these requirements to make synchronization succeed. A blocked push stops the
-   process; agree a reviewed, protection-compatible integration path first.
-3. Provision a dedicated SSH identity externally with the minimum access needed
+2. Protect canonical `main` and release tags. Keep pull requests and all required
+   status checks mandatory. `Linux Validation` and `Windows PowerShell
+   Validation` aggregate all four supported GitHub environments.
+   While there is exactly one active maintainer with merge authority, configure
+   GitHub to require zero approving reviews so that the maintainer can merge an
+   authored pull request without an impossible self-approval requirement. This
+   exception does not make self-review an independent approval and does not
+   allow direct pushes, force pushes, skipped checks, or hidden merges.
+3. For every pull request authored by the sole maintainer, add a self-review
+   comment before merging. Record the reviewed head SHA, scope, relevant risks,
+   verification evidence, rollback or recovery path, and the fact that no
+   independent maintainer review was available. Recheck the head SHA and all
+   required checks immediately before merging. For a contributor-authored pull
+   request, the maintainer must review and record a decision before merging.
+   When a second active maintainer gains merge authority, restore the normal
+   required independent approval rule before treating the solo-maintainer
+   exception as ended.
+4. Provision a dedicated SSH identity externally with the minimum access needed
    to read this GitLab product and update the approved GitHub product refs.
    Never reuse a broad account token or place credentials in Git URLs, command
    arguments, artifacts or source. Separate keys can be selected through an
    externally maintained SSH configuration for interactive use.
-4. Verify GitLab and GitHub host key fingerprints through a trusted independent
+5. Verify GitLab and GitHub host key fingerprints through a trusted independent
    source. Provide pinned `known_hosts` entries before connecting. Do not use
    runtime `ssh-keyscan` output as its own trust evidence.
-5. Configure an isolated Linux shell runner with Bash 4+, Git and standard native
+6. Configure an isolated Linux shell runner with Bash 4+, Git and standard native
    utilities. Review CI changes before allowing any pipeline access to secrets.
    Restrict protected file variables `SYNC_SSH_PRIVATE_KEY` and `SYNC_KNOWN_HOSTS`
    to the canonical protected context. The key file must be usable noninteractively.
    Keep secrets out of merge request and fork pipelines. Restrict who can supply
    pipeline variables and run the protected manual synchronization job.
-6. Keep `SYNC_ENABLE` unset normally. After the exact-SHA gate above, a maintainer
+7. Keep `SYNC_ENABLE` unset normally. After the exact-SHA gate above, a maintainer
    may start a web pipeline on protected canonical `main` with `SYNC_ENABLE=true`,
    `SYNC_APPROVED_SHA` equal to that pipeline commit, and
    `SYNC_EXPECTED_DESTINATION` equal to the independently observed GitHub main
@@ -56,10 +68,12 @@ or publish an existing private repository or its historical objects.
    pipeline sources and projects do not expose the job. Tags use the individual
    reviewed local procedure below; CI does not implicitly publish them.
 
-These settings and SSH files are external prerequisites. The repository does
-not grant permission to bypass GitHub or GitLab protections. If ordinary push
-is incompatible with the current rules, leave synchronization disabled and
-resolve the review/integration procedure with the repository owners.
+These settings and SSH files are external prerequisites. The solo-maintainer
+review exception applies to GitHub pull-request merging only. It does not grant
+permission to bypass GitHub or GitLab protections during canonical synchronization.
+If ordinary push is incompatible with the current rules, leave synchronization
+disabled and resolve the protection-compatible integration procedure with the
+repository owners.
 
 ## Inspect, approve and dry run
 
@@ -145,7 +159,7 @@ this tool. Preserve authorship and link the original contribution and review.
 If GitHub main has independent changes, stop synchronization. Preserve both
 histories, compare the changes and reconcile them through reviewed canonical
 commits. Re-observe both tips and obtain approval before retrying. Never force
-push to resolve divergence or bypass required pull request review.
+push to resolve divergence or bypass the required pull-request workflow.
 
 Recover a faulty published main change with a reviewed revert commit in the
 canonical product repository, validate that new commit, obtain exact-SHA approval
